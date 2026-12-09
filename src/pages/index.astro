@@ -1,17 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import ResultsBanner from '../components/ResultsBanner.astro';
+import RecentWork from '../components/RecentWork.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
 const services=[
-{title:'Development',description:'Bespoke websites, applications and backend systems that fit the brief.'},
-{title:'Technical support',description:'Reliable technical expertise when your agency needs an extra pair of hands.'},
-{title:'Infrastructure',description:'Hosting, performance and the systems that keep your digital projects running.'},
-{title:'Integrations',description:'Connect the platforms your clients already use, without unnecessary complexity.'},
-{title:'Automation',description:'Reduce repetitive work and give your team more time for the things that matter.'},
-{title:'Consulting',description:'Practical technical advice, architecture and a clear route from idea to delivery.'}
-];
+{title:'Development',description:'Bespoke software, websites and digital products that solve real business problems.',icon:'code'},
+{title:'Consulting',description:'Clear, practical advice on technology, integration and automation.',icon:'layers'},
+{title:'Support',description:'Expert support and technical rescue when things aren’t working as they should.',icon:'support'},
+{title:'Infrastructure',description:'Secure, reliable and managed hosting, servers and core systems.',icon:'server'}] as const;
 ---
-<Base title="The technical partner for digital agencies" description="Development, support, integrations and automation for UK digital agencies.">
-<section class="section hero"><div class="wrap"><p class="eyebrow">Your technical partner</p><h1>More possibilities. <span class="accent">Less complexity.</span></h1><p>We help digital agencies deliver ambitious projects with the technical expertise, infrastructure and automation behind the scenes.</p><a class="button" href="/contact/">Let's talk</a></div></section>
-<section class="wrap section" id="services"><p class="eyebrow">What we do</p><h2>Technical expertise, on your side.</h2><div class="grid">{services.map(service=><ServiceCard {...service}/>)}</div></section>
-<section class="wrap section"><div class="panel"><p class="eyebrow">Work together</p><h2>Focus on what you do best.</h2><p>Bring us in when you need technical depth, without building an entire team around it.</p><a class="button" href="/contact/">Get in touch</a></div></section>
+<Base title="Make more possible with technology" description="Practical, forward-thinking technology: development, consulting, support and infrastructure.">
+<Hero/><section class="wrap section" id="services"><p class="eyebrow">What we do</p><h2>Practical technology<br/>that delivers <span class="accent under">real results</span></h2><div class="services">{services.map(service=><ServiceCard {...service}/>)}</div><ResultsBanner/></section><RecentWork/><ClosingCTA/>
 </Base>
+<style>.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin-top:2rem}@media(max-width:850px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.services{grid-template-columns:1fr}}</style>

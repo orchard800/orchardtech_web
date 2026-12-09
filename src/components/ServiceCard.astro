@@ -1,5 +1,11 @@
 ---
-interface Props {title:string;description:string}
-const {title,description}=Astro.props;
+interface Props {title:string;description:string;icon?:'code'|'layers'|'support'|'server'}
+const {title,description,icon='code'}=Astro.props;
 ---
-<article class="panel"><h3>{title}</h3><p>{description}</p></article>
+<article class="card"><svg width="55" height="50" viewBox="0 0 56 52" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{icon==='code'&&<path d="m18 14-12 12 12 12m20-24 12 12-12 12M33 6 23 46"/>}
+{icon==='layers'&&<path d="m28 4 22 12-22 12L6 16 28 4ZM6 27l22 12 22-12M6 38l22 12 22-12"/>}
+{icon==='support'&&<><circle cx="28" cy="26" r="21"/><circle cx="28" cy="26" r="10"/><path d="m13 11 8 8m14 14 8 8m0-30-8 8M21 33l-8 8"/></>}
+{icon==='server'&&<><rect x="5" y="6" width="46" height="17" rx="4"/><rect x="5" y="29" width="46" height="17" rx="4"/><path d="M15 14h1m27 0h1M15 37h1m27 0h1"/></>}
+</svg><h3>{title}</h3><p>{description}</p></article>
+<style>.card{background:linear-gradient(145deg,white,#f5f7fb);border:1px solid var(--line);border-radius:16px;padding:1.3rem;box-shadow:0 2px 5px #12264808}.card svg{color:var(--blue);display:block;margin-bottom:.8rem}.card h3{margin-bottom:.45rem;font-size:clamp(1.25rem,2vw,1.6rem)}.card p{color:var(--ink);font-size:clamp(.92rem,1.35vw,1.05rem);line-height:1.35;margin:0}</style>

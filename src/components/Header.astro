@@ -1,7 +1,5 @@
 ---
-const links=[{href:'/#services',label:'Services'},{href:'/case-studies/',label:'Case studies'},{href:'/blog/',label:'Insights'},{href:'/contact/',label:'Contact'}];
+const links=[{href:'/#services',label:'What We Do'},{href:'/case-studies/',label:'Work'},{href:'/blog/',label:'Insights'},{href:'/about/',label:'About'}];
 ---
-<header><div class="wrap nav"><a class="brand" href="/" aria-label="Orchard Tech home">Orchard <span>Tech</span></a><nav aria-label="Main navigation">{links.map(link=><a href={link.href}>{link.label}</a>)}</nav></div></header>
-<style>
-header{border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.25rem}.brand{font-size:1.65rem;font-weight:800;letter-spacing:-.045em;color:var(--paper);text-decoration:none}.brand span{color:var(--bright)}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem}nav a{color:var(--paper);text-decoration:none;font-size:.95rem}nav a:hover{text-decoration:underline}
-</style>
+<header><div class="wrap nav"><a class="brand" href="/"><img src="/images/orchard-mark.svg" width="44" height="48" alt=""/>Orchard Tech</a><nav aria-label="Main navigation">{links.map(l=><a href={l.href}>{l.label}</a>)}<a class="button" href="/contact/">Get in Touch <span aria-hidden="true">→</span></a></nav></div></header>
+<style>header{background:white;border-bottom:1px solid #e7ebf0}.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.65rem}.brand{display:flex;align-items:center;gap:.65rem;font-size:clamp(1.25rem,2.8vw,2rem);font-weight:850;letter-spacing:-.05em;white-space:nowrap;color:var(--ink);text-decoration:none}.brand img{height:44px;width:auto}nav{display:flex;align-items:center;gap:clamp(.8rem,2.4vw,2.3rem)}nav>a:not(.button){text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:650;white-space:nowrap}nav>a:hover:not(.button){color:var(--blue)}@media(max-width:800px){.nav{flex-wrap:wrap}nav{width:100%;flex-wrap:wrap;gap:.7rem 1rem}nav .button{padding:.6rem .8rem;font-size:.8rem}nav>a:not(.button){font-size:.82rem}}</style>
