@@ -1,0 +1,7 @@
+---
+const links=[{href:'/#services',label:'Services'},{href:'/case-studies/',label:'Case studies'},{href:'/blog/',label:'Insights'},{href:'/contact/',label:'Contact'}];
+---
+<header><div class="wrap nav"><a class="brand" href="/" aria-label="Orchard Tech home">Orchard <span>Tech</span></a><nav aria-label="Main navigation">{links.map(link=><a href={link.href}>{link.label}</a>)}</nav></div></header>
+<style>
+header{border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.25rem}.brand{font-size:1.65rem;font-weight:800;letter-spacing:-.045em;color:var(--paper);text-decoration:none}.brand span{color:var(--bright)}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem}nav a{color:var(--paper);text-decoration:none;font-size:.95rem}nav a:hover{text-decoration:underline}
+</style>

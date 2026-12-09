@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContentList from '../../components/ContentList.astro';
+import {getCollection} from 'astro:content';
+const entries=(await getCollection('blog',({data})=>!data.draft)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+---
+<Base title="Insights" description="Practical technical insights for digital agencies."><section class="wrap section"><h1>Insights</h1><ContentList entries={entries} prefix="/blog/" empty="Our first insights are in preparation."/></section></Base>

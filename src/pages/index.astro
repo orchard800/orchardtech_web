@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+const services=[
+{title:'Development',description:'Bespoke websites, applications and backend systems that fit the brief.'},
+{title:'Technical support',description:'Reliable technical expertise when your agency needs an extra pair of hands.'},
+{title:'Infrastructure',description:'Hosting, performance and the systems that keep your digital projects running.'},
+{title:'Integrations',description:'Connect the platforms your clients already use, without unnecessary complexity.'},
+{title:'Automation',description:'Reduce repetitive work and give your team more time for the things that matter.'},
+{title:'Consulting',description:'Practical technical advice, architecture and a clear route from idea to delivery.'}
+];
+---
+<Base title="The technical partner for digital agencies" description="Development, support, integrations and automation for UK digital agencies.">
+<section class="section hero"><div class="wrap"><p class="eyebrow">Your technical partner</p><h1>More possibilities. <span class="accent">Less complexity.</span></h1><p>We help digital agencies deliver ambitious projects with the technical expertise, infrastructure and automation behind the scenes.</p><a class="button" href="/contact/">Let's talk</a></div></section>
+<section class="wrap section" id="services"><p class="eyebrow">What we do</p><h2>Technical expertise, on your side.</h2><div class="grid">{services.map(service=><ServiceCard {...service}/>)}</div></section>
+<section class="wrap section"><div class="panel"><p class="eyebrow">Work together</p><h2>Focus on what you do best.</h2><p>Bring us in when you need technical depth, without building an entire team around it.</p><a class="button" href="/contact/">Get in touch</a></div></section>
+</Base>
