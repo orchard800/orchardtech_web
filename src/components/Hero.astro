@@ -1,0 +1,50 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap inner">
+    <div class="copy">
+      <h1 id="hero-title"><span class="line">Make more</span> <span class="line"><span class="under">possible</span> with</span> <span class="line">technology</span></h1>
+      <p class="intro">Smart technology that makes your business work better.</p>
+      <a class="button" href="/contact/">Let's talk about your project <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="visual">
+      <img class="art" src="/images/hero-laptop.svg" alt="" width="640" height="480" fetchpriority="high"/>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 69C190 13 436 33 710 62C1008 94 1241 92 1440 30V100H0Z" fill="currentColor"/></svg>
+</section>
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;color:white;padding-top:var(--home-header-height);background:radial-gradient(ellipse at 82% 72%,#0744a0 0%,#11275b 25%,transparent 52%),radial-gradient(ellipse at 90% 100%,#25208b 0%,transparent 38%),linear-gradient(125deg,#0c1220 5%,#0a1531 68%,#10234b 100%)}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #389bff50;border-radius:50%;box-shadow:0 0 36px #087bff35,inset 0 0 35px #087bff20}
+.hero::before{width:94%;height:130%;right:-54%;top:-30%;transform:rotate(34deg);background:linear-gradient(130deg,transparent 24%,#0c51bc24 75%)}
+.hero::after{width:112%;height:55%;left:-48%;bottom:-32%;transform:rotate(20deg);border-color:#2f8fff44;background:linear-gradient(160deg,#1765f612,transparent)}
+.inner{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(.5rem,2vw,2rem);min-height:clamp(440px,43vw,600px);padding-block:clamp(2rem,4vw,4.5rem) 4.5rem}
+.copy{position:relative;z-index:2;min-width:0}
+.hero h1{font-size:clamp(3.45rem,5.65vw,5.6rem);line-height:1.01;letter-spacing:-.055em;margin:0 0 .4em;font-weight:850}
+.line{display:block}
+.under{color:#22a1ff}
+.under:after{bottom:-.12em;color:#1681ff;height:.085em;left:3%;right:4%}
+.intro{color:#f3f6ff;line-height:1.5;font-size:clamp(1.05rem,1.75vw,1.35rem);max-width:30rem;margin:0 0 1.45rem}
+.hero .button{min-height:48px;background:#1765f6;border-color:#1765f6;padding:.85rem 1.2rem;font-size:1rem;box-shadow:0 8px 30px #0054fa35;text-align:center}
+.hero .button:hover{background:#0549cf;border-color:#0549cf}
+.visual{position:relative;min-width:0;isolation:isolate}
+.visual::before{content:"";position:absolute;z-index:-1;inset:12% -3% -1%;background:radial-gradient(ellipse at 50% 65%,#087bff85,transparent 69%);filter:blur(16px);pointer-events:none}
+.art{display:block;position:relative;width:108%;max-width:none;height:auto;margin-left:-4%;filter:drop-shadow(0 0 13px #1588ff36) drop-shadow(0 14px 18px #02091e70)}
+.wave{position:absolute;z-index:3;display:block;left:0;bottom:-1px;width:100%;height:clamp(2.1rem,5vw,4.5rem);color:var(--paper);pointer-events:none}
+@media(min-width:601px) and (max-width:1023px){
+ .inner{grid-template-columns:1fr;min-height:0;gap:0;padding-block:clamp(2.5rem,6vw,4rem) 2.8rem}
+ .hero h1{font-size:clamp(3.5rem,8.5vw,5.2rem)}
+ .intro{max-width:30rem;font-size:1.25rem}
+ .visual{width:min(80%,36rem);justify-self:end;margin-top:.5rem;margin-right:-1rem}
+ .art{width:100%;margin:0}
+}
+@media(min-width:768px) and (max-width:1023px){.visual{margin-top:-1.2rem}}
+@media(max-width:600px){
+ .hero{background:radial-gradient(ellipse at 84% 77%,#0747ac 0%,#14285f 25%,transparent 56%),radial-gradient(ellipse at 88% 100%,#2c2188,transparent 42%),linear-gradient(140deg,#0c1220 10%,#0a1531 75%,#10234b)}
+ .inner{grid-template-columns:minmax(0,1fr);min-height:0;gap:1.25rem;padding-block:2.5rem 2.4rem}
+ .hero h1{font-size:clamp(2.45rem,10.6vw,3.9rem);line-height:1.03;margin-bottom:.52em}
+ .intro{font-size:clamp(1rem,4.4vw,1.16rem);line-height:1.5;max-width:28ch;margin-bottom:1.3rem}
+ .hero .button{font-size:.95rem;padding:.78rem .95rem;width:fit-content;max-width:100%;min-height:48px}
+ .visual{width:100%;max-width:28rem;justify-self:center;margin:0}
+ .art{width:100%;margin:0}
+ .wave{height:2rem}
+}
+</style>
