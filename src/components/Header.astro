@@ -33,12 +33,12 @@ header{background:white;border-bottom:1px solid #e7ebf0;position:relative;z-inde
 .brand img{height:44px;width:auto}
 .desktop-nav{display:flex;align-items:center;gap:clamp(.8rem,2.1vw,2rem)}
 nav>a:not(.button){text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:650;white-space:nowrap}
-nav>a:hover:not(.button){color:var(--blue)}
+nav>a:hover:not(.button){color:var(--deep)}
 .hero-header{position:absolute;inset:0 0 auto;background:transparent;border:0;color:white}
 .hero-header .brand,.hero-header nav>a:not(.button){color:white}
-.hero-header nav>a:hover:not(.button){color:#77c7ff}
+.hero-header nav>a:hover:not(.button){color:var(--mint)}
 .hero-header .desktop-nav .button{background:transparent;border-color:#ffffff70;color:white}
-.hero-header .desktop-nav .button:hover{background:#1765f6;border-color:#1765f6}
+.hero-header .desktop-nav .button:hover{background:var(--mint);border-color:var(--mint);color:var(--ink)}
 .mobile-menu{display:none}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:1023px){
@@ -55,7 +55,7 @@ nav>a:hover:not(.button){color:var(--blue)}
  .mobile-menu:not([open]) nav{display:none}
  .mobile-menu nav>a:not(.button){padding:.65rem .4rem;min-height:44px;font-size:1rem;border-bottom:1px solid var(--line)}
  .mobile-menu nav .button{margin-top:.45rem;min-height:44px}
- .hero-header .mobile-menu nav{background:#101c36;border-color:#ffffff24}
+ .hero-header .mobile-menu nav{background:var(--ink);border-color:#ffffff24}
  .hero-header .mobile-menu nav>a:not(.button){border-color:#ffffff20}
 }
 </style>
