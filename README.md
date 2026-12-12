@@ -1,6 +1,6 @@
 # Orchard Tech — new Astro website
 
-A clean-slate static website for orchardtech.co.uk. No legacy React SPA, WordPress or running Node server is required on Plesk.
+A clean-slate static website for orchardtech.net. No legacy React SPA, WordPress or running Node server is required on Plesk.
 
 ## Development
 Use Node 22.12+.
@@ -23,6 +23,6 @@ Commit the generated package-lock.json after the first successful install and us
 The initial landing page is a **provisional implementation**, not the approved visual mockup. Replace the text wordmark with the approved SVG and implement the exact signed-off layout before launch. Draft example content is not published.
 
 ## Plesk
-Build locally or in CI (Node 22.12+), then deploy the **contents** of dist/ to the new domain's verified document root (usually httpdocs). Do not deploy source files, node_modules or credentials. The static site requires no Node extension on Plesk. Test the Plesk temporary URL, including nested routes and mobile navigation, before DNS cutover. No automatic deployment or DNS changes are configured.
+Build locally or in CI (Node 22.12+), then deploy the **contents** of dist/ to the verified orchardtech.net document root `/var/www/vhosts/orchardtech.net/httpdocs`. Do not deploy source files, node_modules or credentials. The static site requires no Node extension on Plesk. The new site is live and development continues in situ on orchardtech.net, not the previous Plesk temporary URL. Verify nested routes and mobile navigation after each release. No automatic deployment or DNS changes are configured.
 
-The build uses orchardtech.co.uk as its canonical production origin. Relative internal links permit temporary hostname testing. A noindex meta tag is enabled while the visual build is provisional; remove it only after launch approval. The .net infrastructure and existing site are unaffected.
+The build uses orchardtech.net as its canonical production origin. A noindex meta tag remains enabled while development continues; removing it for search indexing is a separate release decision. Preserve the subscription's mail, databases and sibling websites during deployment.
