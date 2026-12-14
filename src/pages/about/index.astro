@@ -1,5 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AboutHero from '../../components/heroes/AboutHero.astro';
 import ClosingCTA from '../../components/ClosingCTA.astro';
 ---
-<Base title="About" description="Orchard Tech: independent, approachable and practical technical expertise."><section class="wrap section prose"><p class="eyebrow">About Orchard Tech</p><h1>Technology with purpose.</h1><p>We help businesses solve problems, realise ideas and grow through technology. We're an independent technical partner, bringing development, consulting, support and infrastructure together.</p><p>We believe in clear communication, practical solutions and making more possible with technology.</p></section><ClosingCTA/></Base>
+<Base title="About" description="Orchard Tech: independent, approachable and practical technical expertise.">
+  <AboutHero/>
+  <section class="wrap section prose">
+    <h2>Making more possible</h2>
+    <p>We help businesses solve problems, realise ideas and grow through technology. We're an independent technical partner, bringing development, consulting, support and infrastructure together.</p>
+    <p>We believe in clear communication, practical solutions and making more possible with technology.</p>
+  </section>
+  <ClosingCTA/>
+</Base>
+<style>.prose h2{margin-top:0}</style>
