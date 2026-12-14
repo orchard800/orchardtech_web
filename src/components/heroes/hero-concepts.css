@@ -1,0 +1,13 @@
+.ot-hero{position:relative;isolation:isolate;overflow:hidden;padding-top:var(--home-header-height);color:var(--paper);background:linear-gradient(120deg,var(--ink) 28%,var(--ocean))}
+.ot-hero .hero-inner{padding-block:clamp(3rem,6vw,6rem);min-height:clamp(470px,43vw,630px);display:grid;align-items:center;gap:clamp(2rem,5vw,5rem)}
+.ot-hero .hero-kicker{display:flex;align-items:center;gap:.65rem;color:var(--mint);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;margin:0 0 1.2rem}
+.ot-hero .hero-kicker::before{content:"";height:2px;width:1.6rem;background:currentColor;flex:none}
+.ot-hero h1{font-size:clamp(2.8rem,5.3vw,5.1rem);line-height:1.05;letter-spacing:-.055em;font-weight:850;margin:0 0 .45em;text-wrap:balance}
+.ot-hero .hero-accent{color:var(--mint)}
+.ot-hero .hero-lead{color:#dce7f2;font-size:clamp(1rem,1.6vw,1.24rem);line-height:1.6;max-width:42ch;margin:0 0 1.8rem}
+.ot-hero .hero-scroll{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;color:var(--paper);font-weight:700;text-decoration:none;border-bottom:1px solid #42d39280;padding:.35rem 0}
+.ot-hero .hero-scroll span{color:var(--mint);font-size:1.25em}
+.ot-hero .hero-scroll:hover{color:var(--mint)}
+.ot-hero a:focus-visible{outline:3px solid var(--mint);outline-offset:5px}
+@media(max-width:800px){.ot-hero .hero-inner{min-height:0;padding-block:clamp(2.5rem,6vw,4rem);gap:2rem}.ot-hero h1{font-size:clamp(2.5rem,7vw,4.1rem)}}
+@media(max-width:600px){.ot-hero h1{font-size:clamp(2.35rem,9vw,3.5rem)}.ot-hero .hero-kicker{font-size:.69rem;margin-bottom:1rem}.ot-hero .hero-lead{margin-bottom:1rem}.ot-hero .hero-inner{padding-block:2.6rem 2rem;gap:1.8rem}}

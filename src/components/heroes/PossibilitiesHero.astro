@@ -1,0 +1,39 @@
+---
+import './hero-concepts.css';
+---
+<section class="ot-hero possibilities" aria-labelledby="possibilities-title">
+  <div class="wrap hero-inner">
+    <div class="orbital" aria-hidden="true">
+      <svg viewBox="0 0 1000 460" fill="none">
+        <defs><linearGradient id="possibility-orbit"><stop stop-color="#42D392" stop-opacity=".08"/><stop offset=".5" stop-color="#42D392" stop-opacity=".55"/><stop offset="1" stop-color="#42D392" stop-opacity=".08"/></linearGradient></defs>
+        <ellipse cx="500" cy="230" rx="468" ry="186" transform="rotate(-12 500 230)" stroke="url(#possibility-orbit)" stroke-width="1.5"/>
+        <ellipse cx="500" cy="230" rx="450" ry="190" transform="rotate(12 500 230)" stroke="url(#possibility-orbit)" stroke-width="1.5"/>
+        <ellipse cx="500" cy="230" rx="380" ry="155" stroke="#42d392" stroke-opacity=".20" stroke-dasharray="4 9"/>
+        <circle cx="96" cy="320" r="5" fill="#42D392"/><circle cx="902" cy="142" r="6" fill="#42D392"/><circle cx="778" cy="364" r="4" fill="#13B8AE"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <p class="hero-kicker">For ambitious digital agencies</p>
+      <h1 id="possibilities-title">What if technology<br/><span class="hero-accent">was never the limiting factor?</span></h1>
+      <p class="hero-lead">We connect ideas, systems and expertise to overcome technical barriers and unlock new opportunities for your agency.</p>
+      <a class="hero-scroll" href="#services">Discover the possibilities <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="possibility-strip"><span>Develop</span><span>Connect</span><span>Automate</span><span>Grow</span></div>
+  </div>
+</section>
+<style>
+.possibilities{background:radial-gradient(ellipse at 50% 90%,#42d39230,transparent 65%),radial-gradient(ellipse at 50% 0%,#17634950,transparent 70%),#071d1c}
+.hero-inner{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:2.2rem;min-height:clamp(500px,44vw,660px)}
+.copy{position:relative;z-index:1;max-width:57rem}
+.hero-kicker{justify-content:center}
+.hero-kicker::before{display:none}
+.hero-lead{margin-inline:auto;max-width:52ch}
+.possibilities h1{font-size:clamp(3rem,5.7vw,5.5rem)}
+.hero-accent{color:var(--mint)}
+.orbital{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;opacity:.6;mask-image:radial-gradient(ellipse at center,transparent 18%,black 68%)}
+.orbital svg{width:100%;height:auto}
+.possibility-strip{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem 2rem;padding-top:1.2rem;border-top:1px solid #a1c4dd30;font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:#c0dfd0}
+.possibility-strip span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mint);margin-left:2rem;vertical-align:middle}
+@media(max-width:800px){.hero-inner{min-height:0}.possibilities h1{font-size:clamp(2.5rem,7vw,4.2rem)}}
+@media(max-width:600px){.possibilities h1{font-size:clamp(2.3rem,8.7vw,3.2rem)}.hero-inner{gap:1.5rem}.possibility-strip{gap:.55rem 1rem;font-size:.64rem}.possibility-strip span:not(:last-child)::after{margin-left:1rem}.orbital{opacity:.35}}
+</style>

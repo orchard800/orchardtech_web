@@ -1,0 +1,35 @@
+---
+import './hero-concepts.css';
+const capabilities=['Bespoke development','Systems & integrations','Process automation','Technical support'];
+---
+<section class="ot-hero agency" aria-labelledby="agency-title">
+  <div class="wrap hero-inner">
+    <div class="copy">
+      <p class="hero-kicker">Built for digital agencies</p>
+      <h1 id="agency-title">Expand your capabilities.<br/><span class="hero-accent">Not your payroll.</span></h1>
+      <p class="hero-lead">A trusted technical partner that works alongside your team, helping you take on bigger projects, solve complex challenges and deliver more for your clients.</p>
+      <a class="button" href="#services">Meet your technical partner <span aria-hidden="true">↓</span></a>
+    </div>
+    <aside class="capability-panel" aria-label="Extend your team's capabilities">
+      <div class="panel-heading"><span class="status-dot" aria-hidden="true"></span> Your extended team</div>
+      <div class="capability-list">
+        {capabilities.map((capability,i)=><div class="capability"><span class="count" aria-hidden="true">0{i+1}</span><span>{capability}</span><span class="check" aria-hidden="true">✓</span></div>)}
+      </div>
+      <div class="panel-bottom">Your client relationships. <strong>Your brand.</strong></div>
+    </aside>
+  </div>
+</section>
+<style>
+.agency{background:linear-gradient(110deg,#080f20 0%,#123c60 100%)}
+.agency::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#9fc7df0a 1px,transparent 1px),linear-gradient(90deg,#9fc7df0a 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(90deg,transparent 10%,#000 65%)}
+.hero-inner{grid-template-columns:1.25fr .75fr}.agency .hero-accent{color:#91cfff}.agency .hero-kicker{color:#91cfff}.agency .button{background:#91cfff}.agency .button:hover{background:#c3e4ff}
+.capability-panel{background:#f5f8fa;color:var(--ink);border-radius:20px;padding:clamp(1.2rem,2.8vw,2rem);box-shadow:0 25px 65px #02091760;border:1px solid #fff}
+.panel-heading{display:flex;align-items:center;gap:.7rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--deep);margin-bottom:1.25rem}
+.status-dot{background:#14835b;width:9px;height:9px;border-radius:50%}
+.capability-list{display:grid;gap:0}
+.capability{display:flex;align-items:center;gap:.85rem;padding:1rem 0;border-top:1px solid var(--line);font-size:clamp(.92rem,1.4vw,1.1rem);font-weight:750}
+.count{font-size:.73rem;color:var(--deep);font-weight:650}.check{margin-left:auto;color:#087650}
+.panel-bottom{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.capability-panel{width:100%;max-width:34rem;justify-self:center}}
+@media(max-width:600px){.capability{padding:.65rem 0}.panel-heading{margin-bottom:.75rem}.panel-bottom{padding-top:.75rem}}
+</style>
