@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeSections from '../../components/HomeSections.astro';
+import HeroPartner from '../../components/heroes/HeroPartner.astro';
+import HeroGrowth from '../../components/heroes/HeroGrowth.astro';
+import HeroAgency from '../../components/heroes/HeroAgency.astro';
+import HeroCuriosity from '../../components/heroes/HeroCuriosity.astro';
+
+export function getStaticPaths() {
+  return ['partner', 'growth', 'agency', 'curiosity'].map(variant => ({
+    params: { variant },
+    props: { variant }
+  }));
+}
+
+const variants = {
+  partner: { component: HeroPartner, label: 'Technical partner' },
+  growth: { component: HeroGrowth, label: 'Growth enabler' },
+  agency: { component: HeroAgency, label: 'Agency-focused' },
+  curiosity: { component: HeroCuriosity, label: 'Curiosity-led' }
+};
+const variant = Astro.props.variant as keyof typeof variants;
+const Hero = variants[variant].component;
+---
+<Base home title={`Hero preview: ${variants[variant].label}`} description="Orchard Tech homepage design preview.">
+  <Hero />
+  <HomeSections />
+  <nav class="wrap section preview-nav" aria-label="Compare hero designs">
+    <p class="eyebrow">Design preview</p>
+    {Object.entries(variants).map(([slug, item]) => (
+      <a class="button outline" href={`/hero-preview/${slug}/`} aria-current={slug === variant ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</Base>
+<style>
+.preview-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.preview-nav .eyebrow { flex-basis: 100%; }
+.preview-nav a[aria-current="page"] { background: var(--ocean); color: white; }
+</style>
