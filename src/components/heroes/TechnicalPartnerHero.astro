@@ -1,0 +1,39 @@
+---
+import './hero-concepts.css';
+---
+<section class="ot-hero partner" aria-labelledby="partner-title">
+  <div class="wrap hero-inner">
+    <div class="copy">
+      <p class="hero-kicker">Your technical partner</p>
+      <h1 id="partner-title">Your ambition.<br/><span class="hero-accent">Our technical expertise.</span></h1>
+      <p class="hero-lead">From complex development to everyday technical challenges, we help digital agencies deliver more, without the overhead of an in-house technical team.</p>
+      <a class="button" href="#services">Discover what's possible <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="partner-visual" aria-hidden="true">
+      <div class="panel-label"><span>01 — Your team</span><span>02 — Orchard Tech</span></div>
+      <svg viewBox="0 0 480 270" fill="none" role="presentation">
+        <defs><linearGradient id="partner-link"><stop stop-color="#2584D9"/><stop offset="1" stop-color="#42D392"/></linearGradient></defs>
+        <rect x="24" y="38" width="205" height="194" rx="32" stroke="#2584D9" stroke-width="2" fill="#2584D9" fill-opacity=".10"/>
+        <rect x="251" y="38" width="205" height="194" rx="32" stroke="#42D392" stroke-width="2" fill="#13B8AE" fill-opacity=".10"/>
+        <path d="M92 135h296" stroke="url(#partner-link)" stroke-width="3" stroke-dasharray="5 7"/>
+        <circle cx="126" cy="135" r="43" fill="#103451" stroke="#2584D9" stroke-width="2"/>
+        <path d="M110 135h32m-16-16v32" stroke="#c5e4ff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="354" cy="135" r="43" fill="#103451" stroke="#42D392" stroke-width="2"/>
+        <path d="m340 123-12 12 12 12m28-24 12 12-12 12m-10-30-8 36" stroke="#42D392" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="240" cy="135" r="29" fill="#103451" stroke="#42D392" stroke-width="2"/>
+        <path d="m228 135 8 8 16-17" stroke="#42D392" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="panel-footer"><span>One connected team</span><span class="dot"></span></div>
+    </div>
+  </div>
+</section>
+<style>
+.partner{background:radial-gradient(ellipse at 78% 50%,#2584d925,transparent 54%),linear-gradient(120deg,var(--ink) 28%,var(--ocean))}
+.hero-inner{grid-template-columns:1.1fr .9fr}
+.partner-visual{padding:clamp(1rem,2.4vw,2rem);border:1px solid #7bafd340;border-radius:24px;background:#0b1b31a6;box-shadow:0 22px 80px #02091750}
+.partner-visual svg{width:100%;display:block}
+.panel-label,.panel-footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:clamp(.68rem,1.2vw,.85rem);font-weight:650;color:#c0d6ec}
+.panel-footer{border-top:1px solid #7bafd330;padding-top:1rem;color:var(--mint)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 15px var(--mint)}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.partner-visual{max-width:34rem;width:100%;justify-self:center}}
+</style>
