@@ -1,7 +1,21 @@
 import {defineCollection} from 'astro:content';
-import {glob} from 'astro/loaders';
+import {glob,file} from 'astro/loaders';
 import {z} from 'astro/zod';
 const schema=z.object({title:z.string(),description:z.string(),date:z.coerce.date(),draft:z.boolean().default(true)});
 const blog=defineCollection({loader:glob({pattern:'**/*.{md,mdx}',base:'./src/content/blog'}),schema});
 const caseStudies=defineCollection({loader:glob({pattern:'**/*.{md,mdx}',base:'./src/content/case-studies'}),schema});
-export const collections={blog,caseStudies};
+const services=defineCollection({
+  loader:file('src/content/services.json'),
+  schema:z.object({
+    kind:z.enum(['category','service']),
+    category:z.enum(['development','consulting','support','infrastructure']),
+    slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    title:z.string(),description:z.string(),overview:z.string(),
+    icon:z.enum(['code','layers','support','server']),
+    tone:z.enum(['blue','green']),
+    order:z.number().int().nonnegative(),
+    benefits:z.array(z.string()).default([]),
+    faq:z.array(z.object({question:z.string(),answer:z.string()})).default([]),
+  })
+});
+export const collections={blog,caseStudies,services};
