@@ -1,0 +1,28 @@
+---
+import './hero-concepts.css';
+const steps=[{n:'01',label:'Simplify',detail:'Make systems work together.'},{n:'02',label:'Build',detail:'Turn ideas into working solutions.'},{n:'03',label:'Grow',detail:'Create room for bigger ambitions.'}];
+---
+<section class="ot-hero growth" aria-labelledby="growth-title">
+  <div class="wrap hero-inner">
+    <div class="copy">
+      <p class="hero-kicker">Technology that moves you forward</p>
+      <h1 id="growth-title">Think bigger.<br/><span class="hero-accent">We'll handle the technical stuff.</span></h1>
+      <p class="hero-lead">Development, automation, infrastructure and technical expertise that give your agency the freedom to do more.</p>
+      <a class="hero-scroll" href="#services">Explore how we help <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="growth-path">
+      {steps.map(step=><div class="step"><span class="number">{step.n}</span><div><strong>{step.label}</strong><p>{step.detail}</p></div><span class="up" aria-hidden="true">↗</span></div>)}
+    </div>
+  </div>
+</section>
+<style>
+.growth{background:radial-gradient(ellipse at 90% 80%,#13b8ae30,transparent 52%),linear-gradient(140deg,var(--ink),var(--ocean))}
+.hero-inner{grid-template-columns:1.05fr .95fr}
+.growth-path{display:grid;gap:1rem;align-content:center}
+.step{display:flex;align-items:center;gap:1rem;position:relative;padding:1.3rem;border:1px solid #8bbad344;border-radius:16px;background:#0b2139b8;min-width:0}
+.step:nth-child(1){margin-right:20%}.step:nth-child(2){margin-left:10%;margin-right:10%}.step:nth-child(3){margin-left:20%;border-color:#42d39280;background:#174b49}
+.number{color:var(--mint);font-size:.8rem;letter-spacing:.1em;font-weight:750}
+.step strong{font-size:1.25rem;font-weight:750}.step p{color:#c6d9e6;margin:.25rem 0 0;font-size:.88rem}.up{margin-left:auto;color:var(--mint);font-size:1.5rem}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.growth-path{width:100%;max-width:36rem;justify-self:center}}
+@media(max-width:600px){.growth-path{gap:.55rem}.step{padding:.8rem .9rem}.step strong{font-size:1.05rem}.step p{font-size:.8rem}.step:nth-child(1){margin-right:8%}.step:nth-child(2){margin-left:4%;margin-right:4%}.step:nth-child(3){margin-left:8%}}
+</style>
