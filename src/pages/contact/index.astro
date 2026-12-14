@@ -1,4 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ContactHero from '../../components/heroes/ContactHero.astro';
+// Launch checklist: verify the new domain's email service before launch.
 ---
-<Base title="Contact" description="Talk to Orchard Tech about your next technical project."><section class="wrap section"><h1>Let's talk.</h1><p>Tell us what you're working on and where you need technical support.</p><a class="button" href="mailto:david@orchardtech.co.uk">Email David</a><p>The new domain's email service must be verified before launch.</p></section></Base>
+<Base title="Contact" description="Talk to Orchard Tech about your next technical project.">
+  <ContactHero/>
+  <section class="wrap section">
+    <h2>Get in touch</h2>
+    <p>Tell us what you're working on and where you need technical support.</p>
+    <a class="button" href="mailto:david@orchardtech.co.uk">Email David <span aria-hidden="true">→</span></a>
+  </section>
+</Base>
