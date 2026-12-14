@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomepageSections from '../../components/HomepageSections.astro';
+import TechnicalPartnerHero from '../../components/heroes/TechnicalPartnerHero.astro';
+import GrowthHero from '../../components/heroes/GrowthHero.astro';
+import AgencyHero from '../../components/heroes/AgencyHero.astro';
+import PossibilitiesHero from '../../components/heroes/PossibilitiesHero.astro';
+export function getStaticPaths() {
+  return ['partner','growth','agency','possibilities'].map(concept=>({params:{concept}}));
+}
+const {concept}=Astro.params;
+const concepts=[
+  {slug:'partner',label:'01 · Technical partner',Component:TechnicalPartnerHero},
+  {slug:'growth',label:'02 · Growth',Component:GrowthHero},
+  {slug:'agency',label:'03 · Agency',Component:AgencyHero},
+  {slug:'possibilities',label:'04 · Possibilities',Component:PossibilitiesHero}
+];
+const selected=concepts.find(item=>item.slug===concept)!;
+const Hero=selected.Component;
+---
+<Base home title={selected.label+' — Hero preview'} description="Orchard Tech design concept preview.">
+  <Hero/>
+  <HomepageSections/>
+  <nav class="wrap preview-navigation" aria-label="Compare hero concepts">
+    <p class="eyebrow">Design previews</p>
+    {concepts.map(item=><a class="button outline" aria-current={item.slug===concept?'page':undefined} href={'/hero-preview/'+item.slug+'/'}>{item.label}</a>)}
+    <a class="button outline" href="/">Current homepage</a>
+  </nav>
+</Base>
+<style>
+.preview-navigation{padding-block:1.5rem 2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.preview-navigation .eyebrow{flex-basis:100%}
+.preview-navigation [aria-current="page"]{background:var(--deep);color:white}
+</style>
