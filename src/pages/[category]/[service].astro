@@ -1,0 +1,17 @@
+---
+import {getCollection} from 'astro:content';
+import ServicePage from '../../layouts/ServicePage.astro';
+export async function getStaticPaths(){
+  const entries=await getCollection('services');
+  return entries.filter(entry=>entry.data.kind==='service').map(entry=>{
+    const category=entries.find(item=>item.data.kind==='category'&&item.data.category===entry.data.category);
+    if(!category) throw new Error('Missing service category: '+entry.data.category);
+    return {
+      params:{category:category.data.slug,service:entry.data.slug},
+      props:{entry,category,related:entries.filter(item=>item.data.kind==='service'&&item.data.category===entry.data.category&&item.id!==entry.id).sort((a,b)=>a.data.order-b.data.order)}
+    };
+  });
+}
+const {entry,category,related}=Astro.props;
+---
+<ServicePage {entry} {category} {related}/>
