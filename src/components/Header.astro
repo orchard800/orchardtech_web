@@ -5,7 +5,7 @@ const links=[{href:'/#services',label:'What We Do'},{href:'/case-studies/',label
 ---
 <header class:list={[{ 'hero-header': transparent }]}>
   <div class="wrap nav">
-    <a class="brand" href="/"><img src="/images/orchard-mark.svg" width="44" height="48" alt=""/>Orchard Tech</a>
+    <a class="brand" href="/"><img src={transparent ? '/images/orchard-tech-dark.svg' : '/images/orchard-tech-light.svg'} width="207" height="44" alt="Orchard Tech"/></a>
     <nav class="desktop-nav" aria-label="Main navigation">{links.map(l=><a href={l.href}>{l.label}</a>)}<a class="button" href="/contact/">Get in Touch <span aria-hidden="true">→</span></a></nav>
     <details class="mobile-menu">
       <summary><span class="visually-hidden">Menu</span><svg class="hamburger" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="close" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></summary>
