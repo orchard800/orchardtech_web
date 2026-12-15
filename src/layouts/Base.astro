@@ -10,6 +10,13 @@ const canonical=new URL(Astro.url.pathname, Astro.site);
 <html lang="en-GB">
 <head>
 <meta charset="utf-8" />
+<!-- Google tag -->
+<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=G-5Z6LWET6KJ"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title} | Orchard Tech</title>
 <meta name="description" content={description} />
