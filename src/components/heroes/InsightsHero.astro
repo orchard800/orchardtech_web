@@ -1,0 +1,66 @@
+---
+import './hero-concepts.css';
+
+interface Props {
+  title: string;
+  description: string;
+  date?: Date;
+  hasPosts?: boolean;
+}
+const {title, description, date, hasPosts} = Astro.props;
+---
+<section class:list={['ot-hero','insights',{post:date}]} aria-labelledby="insight-title">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="hero-kicker">
+        {date ? <time datetime={date.toISOString()}>{date.toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})}</time> : 'Orchard Tech'}
+      </p>
+      <h1 id="insight-title">{title}</h1>
+      <p class="hero-lead">{description}</p>
+      <div class="actions">
+        {date || hasPosts ? (
+          <a class="button" href={date ? '#article' : '#latest'}>{date ? 'Read article' : 'Latest insights'} <span aria-hidden="true">↓</span></a>
+        ) : (
+          <a class="button" href="/work/">Explore our work <span aria-hidden="true">→</span></a>
+        )}
+        {date && <a class="back" href="/insights/">← All insights</a>}
+      </div>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 460 288" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="230" cy="144" r="141" stroke-opacity=".19" stroke-dasharray="3 9"/>
+      <circle cx="230" cy="144" r="122" stroke-opacity=".16"/>
+      <g transform="rotate(-8 230 144)">
+        <rect x="95" y="42" width="256" height="198" rx="16" fill="currentColor" fill-opacity=".12" stroke-opacity=".55"/>
+      </g>
+      <rect x="110" y="48" width="256" height="198" rx="16" fill="#0b2034"/>
+      <path d="M110 88h256" stroke-opacity=".5"/>
+      {[130,144,158].map(x=><circle cx={x} cy="68" r="3" fill="currentColor" stroke="none"/>)}
+      <path d="M138 117h95" stroke-width="8"/>
+      <path d="M138 146h151M138 166h118M138 186h133M138 206h84" stroke-width="5" stroke-opacity=".55"/>
+      <circle cx="325" cy="171" r="51" fill="#103451" stroke-width="4"/>
+      <path d="m363 208 44 44" stroke-width="12"/>
+      <path d="m311 159-14 12 14 12m28-24 14 12-14 12m-9-31-10 38" stroke="white" stroke-width="4"/>
+    </svg>
+  </div>
+</section>
+<style>
+  .insights {--accent:#85c8ff;background:radial-gradient(ellipse at 78% 50%,#2584d938,transparent 60%),linear-gradient(120deg,#080f20 20%,#143e65)}
+  .post {--accent:var(--mint);background:radial-gradient(ellipse at 78% 50%,#42d39220,transparent 60%),linear-gradient(115deg,#071d1c,#145441)}
+  .hero-inner {grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .post .hero-inner {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .insights .hero-kicker,svg {color:var(--accent)}
+  .insights {overflow-wrap:anywhere}
+  .post h1 {font-size:clamp(2rem,4.3vw,4.25rem)}
+  .actions {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem}
+  .button {background:var(--accent)}
+  .button:hover {background:white}
+  .back {color:white;font-weight:700;padding-block:.65rem}
+  .back:hover {color:var(--accent)}
+  svg {display:block;width:100%;max-width:32rem;justify-self:center}
+  @media(max-width:800px){
+    .insights .hero-inner {grid-template-columns:minmax(0,1fr)}
+    svg {max-height:14rem}
+    .post svg {display:none}
+    .post h1 {font-size:clamp(2rem,7vw,3.4rem)}
+  }
+</style>
