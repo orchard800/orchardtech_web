@@ -1,14 +1,14 @@
 ---
 import {getCollection} from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/heroes/PageHero.astro';
+import WorkHero from '../../components/heroes/WorkHero.astro';
 import ClosingCTA from '../../components/ClosingCTA.astro';
 
 const projects = (await getCollection('caseStudies', ({data}) => !data.draft))
   .sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
 ---
-<Base title="Our work" description="Explore Orchard Tech projects, from mobile apps for tradespeople to automated publishing for recipe websites.">
-  <PageHero eyebrow="Orchard Tech" title="Our work" description="What happens between a quote and a paid invoice? Or between writing a recipe and sharing it with readers? See how we built the software behind both.">
+<Base home title="Our work" description="Explore Orchard Tech projects, from mobile apps for tradespeople to automated publishing for recipe websites.">
+  <WorkHero eyebrow="Orchard Tech" title="Our work" description="What happens between a quote and a paid invoice? Or between writing a recipe and sharing it with readers? See how we built the software behind both.">
     <svg viewBox="0 0 340 210" fill="none" stroke="currentColor" stroke-width="2" focusable="false">
       {Array.from({length:3}, (_,i) => (
         <g transform={'translate(0 '+(84-i*42)+')'}>
@@ -18,8 +18,8 @@ const projects = (await getCollection('caseStudies', ({data}) => !data.draft))
       ))}
       <path d="m144 45-40 16 40 16m52-32 40 16-40 16m-13-37-26 42" stroke-width="5" stroke-linecap="round"/>
     </svg>
-  </PageHero>
-  <section class="wrap section projects" aria-label="Case studies">
+  </WorkHero>
+  <section id="projects" class="wrap section projects" aria-label="Case studies">
     {projects.map(({id,data}) => (
       <article>
         <a href={'/work/'+id+'/'}>

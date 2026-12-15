@@ -1,6 +1,7 @@
 ---
 import {getCollection, render, type CollectionEntry} from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import WorkHero from '../../components/heroes/WorkHero.astro';
 import ClosingCTA from '../../components/ClosingCTA.astro';
 
 export async function getStaticPaths() {
@@ -12,20 +13,10 @@ const {entry} = Astro.props;
 const {data} = entry;
 const {Content} = await render(entry);
 ---
-<Base title={data.title+' | Our work'} description={data.description}>
+<Base home title={data.title+' | Our work'} description={data.description}>
   <article>
-    <div class:list={['intro',data.tone]}>
-      <div class:list={['wrap','section',{illustrated:data.image}]}>
-        <div>
-          <a href="/work/">← All work</a>
-          <p class="eyebrow">{data.category}</p>
-          <h1>{data.title}</h1>
-          <p class="lead">{data.description}</p>
-          {data.website && <a class="button" href={data.website}>Visit {data.title} <span aria-hidden="true">↗</span></a>}
-        </div>
-        {data.image && <img src={data.image} alt="" width="600" height="290"/>}
-      </div>
-    </div>
+    <WorkHero project eyebrow={data.category} title={data.title} description={data.description}
+      tone={data.tone} website={data.website} image={data.image}/>
     <div class:list={['wrap','section','story',{split:data.workflow}]}>
       <div class="prose"><Content/></div>
       {data.workflow && (
@@ -43,15 +34,7 @@ const {Content} = await render(entry);
   <ClosingCTA/>
 </Base>
 <style>
-  .intro {background:linear-gradient(115deg,#080f20,#143e65);color:white;--accent:#a0d4ff}
-  .green {background:linear-gradient(115deg,#071d1c,#145441);--accent:#91e4bb}
-  .illustrated,.split {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem)}
-  .intro a:first-child {color:white;display:inline-block;margin-bottom:2rem}
-  .eyebrow {color:var(--accent)}
-  h1 {font-size:clamp(2rem,5.2vw,4.8rem);overflow-wrap:anywhere;margin-bottom:.35em}
-  .lead {color:var(--paper);max-width:48ch;font-size:clamp(1.05rem,1.5vw,1.25rem);margin-bottom:1.35rem}
-  img {display:block;width:100%;height:auto;border-radius:var(--radius)}
-  .split {grid-template-columns:1.65fr 1fr;align-items:start}
+  .split {display:grid;gap:clamp(2rem,5vw,5rem);grid-template-columns:1.65fr 1fr;align-items:start}
   .prose {margin-inline:auto;line-height:1.75;font-size:1.08rem}
   .prose :global(h2:first-child) {margin-top:0}
   aside {padding:clamp(1.25rem,2.5vw,2rem);background:white;border:1px solid var(--line);border-radius:var(--radius)}
@@ -62,5 +45,5 @@ const {Content} = await render(entry);
   h3 {font-size:1.1rem;letter-spacing:-.02em}
   li p {font-size:.96rem;margin-bottom:1.35rem}
   li:last-child p {margin:0}
-  @media(max-width:850px){.split,.illustrated{grid-template-columns:1fr;gap:1.5rem}img{max-width:36rem}.prose{margin:0}}
+  @media(max-width:850px){.split{grid-template-columns:1fr;gap:1.5rem}.prose{margin:0}}
 </style>
