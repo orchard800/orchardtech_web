@@ -1,0 +1,13 @@
+---
+import {getCollection} from 'astro:content';
+import ServicePage from '../../layouts/ServicePage.astro';
+export async function getStaticPaths(){
+  const entries=await getCollection('services');
+  return entries.filter(entry=>entry.data.kind==='category').map(entry=>({
+    params:{category:entry.data.slug},
+    props:{entry,category:entry,related:entries.filter(item=>item.data.kind==='service'&&item.data.category===entry.data.category).sort((a,b)=>a.data.order-b.data.order)}
+  }));
+}
+const {entry,category,related}=Astro.props;
+---
+<ServicePage {entry} {category} {related}/>

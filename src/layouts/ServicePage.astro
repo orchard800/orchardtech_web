@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import PageHero from '../components/heroes/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+type Entry=CollectionEntry<'services'>;
+interface Props { entry:Entry; category:Entry; related:Entry[] }
+const {entry,category,related}=Astro.props;
+const {data}=entry;
+const isCategory=data.kind==='category';
+---
+<Base title={data.title} description={data.description}>
+  <PageHero eyebrow={isCategory?'Our services':category.data.title} title={data.title} description={data.description} tone={data.tone}>
+    <svg viewBox="0 0 320 200" fill="none" focusable="false">
+      <circle cx="160" cy="100" r="83" stroke="currentColor" stroke-opacity=".23"/>
+      <circle cx="160" cy="100" r="65" stroke="currentColor" stroke-opacity=".32" stroke-dasharray="3 7"/>
+      <rect x="115" y="55" width="90" height="90" rx="22" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
+      <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        {data.icon==='code'&&<path d="m145 85-16 15 16 15m30-30 16 15-16 15m-8-36-14 42"/>}
+        {data.icon==='layers'&&<path d="m160 76 29 16-29 16-29-16 29-16Zm-29 28 29 16 29-16m-58 12 29 16 29-16"/>}
+        {data.icon==='support'&&<><circle cx="160" cy="100" r="30"/><circle cx="160" cy="100" r="13"/><path d="m139 79 12 12m18 18 12 12m0-42-12 12m-18 18-12 12"/></>}
+        {data.icon==='server'&&<><rect x="133" y="78" width="54" height="18" rx="4"/><rect x="133" y="104" width="54" height="18" rx="4"/><path d="M143 87h2m30 0h2m-34 26h2m30 0h2"/></>}
+      </g>
+      <circle cx="77" cy="100" r="4" fill="currentColor"/><circle cx="243" cy="100" r="4" fill="currentColor"/>
+    </svg>
+  </PageHero>
+  <nav class="wrap crumbs" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li><a href="/#services">Services</a></li>
+      {isCategory?<li aria-current="page">{data.title}</li>:<><li><a href={'/'+category.data.slug+'/'}>{category.data.title}</a></li><li aria-current="page">{data.title}</li></>}
+    </ol>
+  </nav>
+  <section class="wrap section overview">
+    <div class="intro">
+      <p class="eyebrow">How we help</p>
+      <h2>{data.overview}</h2>
+    </div>
+    {data.benefits.length>0&&<div class="benefits"><h2>What you gain</h2><ul>{data.benefits.map(benefit=><li>{benefit}</li>)}</ul></div>}
+    {related.length>0&&<div class="related">
+      <p class="eyebrow">{isCategory?'Explore our services':'More from '+category.data.title}</p>
+      <h2>{isCategory?'Specialist services':'Related services'}</h2>
+      <div class="grid">
+        {related.map(item=><ServiceCard title={item.data.title} description={item.data.description} icon={item.data.icon} href={'/'+item.data.category+'/'+item.data.slug+'/'}/>)}
+      </div>
+    </div>}
+    {data.faq.length>0&&<section class="faq"><h2>Frequently asked questions</h2>{data.faq.map(item=><details class="panel"><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
+  </section>
+  <ClosingCTA/>
+</Base>
+<style>
+.crumbs{padding-block:1rem 0}.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;list-style:none;margin:0;padding:0;font-size:.86rem;color:var(--muted)}.crumbs li:not(:first-child)::before{content:"/";margin-right:.6rem;color:var(--muted)}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs [aria-current]{font-weight:650}
+.overview{padding-top:clamp(1.5rem,3.4vw,3rem)}.intro{max-width:54rem}.intro h2{font-size:clamp(1.65rem,3vw,2.65rem);text-wrap:balance}.related,.benefits,.faq{margin-top:clamp(2rem,4vw,3.5rem)}.related h2,.benefits h2,.faq h2{font-size:clamp(1.5rem,2.5vw,2.2rem)}.related .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.benefits ul{padding-left:1.25rem}.benefits li{margin:.5rem 0}.faq details{margin-bottom:.65rem}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:1rem 0 0}
+@media(max-width:1023px){.related .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.related .grid{grid-template-columns:1fr}}
+</style>
