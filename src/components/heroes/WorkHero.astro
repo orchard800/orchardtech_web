@@ -1,0 +1,56 @@
+---
+import './hero-concepts.css';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  tone?: 'blue' | 'green';
+  project?: boolean;
+  website?: string;
+  image?: string;
+}
+const { eyebrow, title, description, tone = 'blue', project, website, image } = Astro.props;
+const illustrated = image || Astro.slots.has('default');
+---
+<section class:list={['ot-hero', 'work-hero', tone]} aria-labelledby="work-title">
+  <div class:list={['wrap', 'hero-inner', { illustrated }]}>
+    <div>
+      <p class="hero-kicker">{eyebrow}</p>
+      <h1 id="work-title">{title}</h1>
+      <p class="hero-lead">{description}</p>
+      <div class="actions">
+        {website && <a class="button" href={website}>Visit {title} <span aria-hidden="true">↗</span></a>}
+        {project
+          ? <a class="back" href="/work/">← All work</a>
+          : <a class="button" href="#projects">Explore our projects <span aria-hidden="true">↓</span></a>}
+      </div>
+    </div>
+    {illustrated && <div class="visual" aria-hidden="true">{image ? <img src={image} alt="" width="600" height="290"/> : <slot/>}</div>}
+  </div>
+</section>
+<style>
+  .work-hero {
+    --accent:#85c8ff;
+    background:radial-gradient(ellipse at 78% 50%,#2584d938,transparent 60%),linear-gradient(120deg,#080f20 20%,#143e65);
+  }
+  .work-hero.green {
+    --accent:var(--mint);
+    background:radial-gradient(ellipse at 78% 50%,#42d39220,transparent 60%),linear-gradient(115deg,#071d1c,#145441);
+  }
+  .illustrated {grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .work-hero .hero-kicker,.visual {color:var(--accent)}
+  h1,.button {overflow-wrap:anywhere}
+  .actions {display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap}
+  .button {background:var(--accent)}
+  .button:hover {background:white}
+  .back {color:white;font-weight:700;padding-block:.65rem}
+  .back:hover {color:var(--accent)}
+  .visual :global(img),.visual :global(svg) {display:block;width:100%;height:auto;border-radius:var(--radius)}
+  .visual :global(img) {box-shadow:0 22px 80px #02091750}
+  @media(max-width:800px) {
+    .illustrated {grid-template-columns:minmax(0,1fr)}
+    .visual {width:100%;max-width:34rem;justify-self:center}
+    .visual :global(svg) {max-height:13rem}
+  }
+</style>
