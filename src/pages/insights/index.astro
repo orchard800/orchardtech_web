@@ -1,0 +1,33 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import InsightsHero from '../../components/heroes/InsightsHero.astro';
+import ClosingCTA from '../../components/ClosingCTA.astro';
+
+const entries = (await getCollection('blog', ({data}) => !data.draft))
+  .sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+const description = 'Practical advice for digital agencies on building faster websites, connecting client systems and automating repetitive work.';
+---
+<Base home title="Insights" description={description}>
+  <InsightsHero title="Insights" description={description} hasPosts={entries.length > 0}/>
+  <section class="wrap section" id="latest" aria-labelledby="latest-title">
+    <h2 id="latest-title">Latest insights</h2>
+    {entries.length ? (
+      <div class="grid">
+        {entries.map(({id,data}) => (
+          <article class="panel">
+            <p class="eyebrow"><time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})}</time></p>
+            <h3><a href={'/insights/'+id+'/'}>{data.title}</a></h3>
+            <p>{data.description}</p>
+          </article>
+        ))}
+      </div>
+    ) : <p>Our first articles are on the way. In the meantime, <a href="/work/">see how we built Jobkeep and TurboKitchen</a>.</p>}
+  </section>
+  <ClosingCTA/>
+</Base>
+<style>
+  .grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+  .panel {overflow-wrap:anywhere}
+  h3 {line-height:1.2}
+</style>
