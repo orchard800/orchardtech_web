@@ -1,7 +1,7 @@
 ---
 interface Props { transparent?: boolean }
 const { transparent = false } = Astro.props;
-const links=[{href:'/#services',label:'What We Do'},{href:'/work/',label:'Work'},{href:'/blog/',label:'Insights'},{href:'/about/',label:'About'}];
+const links=[{href:'/#services',label:'What We Do'},{href:'/work/',label:'Work'},{href:'/insights/',label:'Insights'},{href:'/about/',label:'About'}];
 ---
 <header class:list={[{ 'hero-header': transparent }]}>
   <div class="wrap nav">
