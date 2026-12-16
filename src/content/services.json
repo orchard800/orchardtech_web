@@ -5,8 +5,8 @@
     "category": "development",
     "slug": "development",
     "title": "Development",
-    "description": "Websites, web apps and bespoke software for agencies and small teams.",
-    "overview": "Bring us a rough brief or finished designs. We’ll help you scope the work, build it and hand it over to your team.",
+    "description": "Websites, web apps and bespoke software for digital agencies and businesses.",
+    "overview": "Bring us a client brief, a finished design or a problem in your own business. We’ll help you decide what to build first and take it through to launch.",
     "icon": "code",
     "tone": "blue",
     "order": 0
@@ -29,8 +29,8 @@
     "category": "development",
     "slug": "websites",
     "title": "Web development",
-    "description": "Turn your designs into a fast, responsive website your client can update themselves.",
-    "overview": "What will your client need to change on Monday morning?",
+    "description": "Get a fast, responsive website that you or your client can update in-house.",
+    "overview": "What will your team need to update on Monday morning?",
     "icon": "code",
     "tone": "blue",
     "order": 0,
@@ -45,7 +45,7 @@
         "answer": "Yes. We’ll review the layouts with you, agree how they adapt to smaller screens and flag any missing states before we quote."
       },
       {
-        "question": "Can our client keep WordPress?",
+        "question": "Can we keep WordPress?",
         "answer": "Yes. We can work with the existing site or keep WordPress as the editor and build a separate front end. We’ll check which plugins and preview features the team relies on first."
       }
     ]
