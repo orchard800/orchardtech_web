@@ -5,8 +5,8 @@
     "category": "development",
     "slug": "development",
     "title": "Development",
-    "description": "Bespoke software, websites and digital products that solve real business problems.",
-    "overview": "Build what your clients need, without being limited by the tools you already use.",
+    "description": "Websites, web apps and bespoke software for agencies and small teams.",
+    "overview": "Bring us a rough brief or finished designs. We’ll help you scope the work, build it and hand it over to your team.",
     "icon": "code",
     "tone": "blue",
     "order": 0
@@ -17,23 +17,65 @@
     "category": "development",
     "slug": "bespoke-software",
     "title": "Bespoke software",
-    "description": "Purpose-built software for workflows and challenges that off-the-shelf tools cannot quite solve.",
+    "description": "Replace a shared spreadsheet with an internal tool for pricing, scheduling or managing orders.",
     "overview": "Replace workarounds with software designed around the way your business operates.",
     "icon": "code",
     "tone": "blue",
-    "order": 0
+    "order": 2
   },
   {
-    "id": "development--web-application-development",
+    "id": "development--websites",
     "kind": "service",
     "category": "development",
-    "slug": "web-application-development",
-    "title": "Web application development",
-    "description": "Web applications built around your clients' requirements and the people using them.",
-    "overview": "Create a useful, maintainable application rather than another collection of disconnected tools.",
+    "slug": "websites",
+    "title": "Web development",
+    "description": "Turn your designs into a fast, responsive website your client can update themselves.",
+    "overview": "What will your client need to change on Monday morning?",
     "icon": "code",
     "tone": "blue",
-    "order": 1
+    "order": 0,
+    "benefits": [
+      "Reusable page sections so editors can build a landing page without asking a developer.",
+      "Forms that deliver enquiries to the right team, with confirmation for the visitor.",
+      "A launch plan covering existing URLs, content migration and checks on mobile."
+    ],
+    "faq": [
+      {
+        "question": "Can we supply the designs?",
+        "answer": "Yes. We’ll review the layouts with you, agree how they adapt to smaller screens and flag any missing states before we quote."
+      },
+      {
+        "question": "Can our client keep WordPress?",
+        "answer": "Yes. We can work with the existing site or keep WordPress as the editor and build a separate front end. We’ll check which plugins and preview features the team relies on first."
+      }
+    ]
+  },
+  {
+    "id": "development--apps",
+    "kind": "service",
+    "category": "development",
+    "slug": "apps",
+    "title": "App development",
+    "description": "Give customers a portal to approve quotes, book appointments or track orders from their phone.",
+    "overview": "Start with one task your users need to finish.",
+    "icon": "layers",
+    "tone": "blue",
+    "order": 1,
+    "benefits": [
+      "Map the journey from invitation to sign-off, including what happens if someone needs a change.",
+      "Give each user access to the records and actions they need.",
+      "Connect the app to your existing systems so staff can see the result without retyping it."
+    ],
+    "faq": [
+      {
+        "question": "Will users need an app store?",
+        "answer": "Our web apps open from a link in a browser. Where it helps, we can build a progressive web app that users can install on supported devices."
+      },
+      {
+        "question": "Could we start with just one feature?",
+        "answer": "Yes. For a quoting portal, we might start with viewing and accepting a quote. You can test that with customers before adding payments or reminders."
+      }
+    ]
   },
   {
     "id": "development--api-integrations",
@@ -41,11 +83,11 @@
     "category": "development",
     "slug": "api-integrations",
     "title": "API integrations",
-    "description": "Connect existing applications and services so information can move between them.",
+    "description": "Send enquiries straight to your CRM or keep stock levels in sync across two shops.",
     "overview": "Reduce duplicate data entry and make your existing systems work together.",
     "icon": "code",
     "tone": "blue",
-    "order": 2
+    "order": 3
   },
   {
     "id": "development--headless-cms-development",
@@ -53,11 +95,11 @@
     "category": "development",
     "slug": "headless-cms-development",
     "title": "Headless CMS development",
-    "description": "Separate content management from the front end for greater flexibility.",
+    "description": "Let editors publish from WordPress or Directus while your website uses a separate front end.",
     "overview": "Give content teams familiar editing tools while choosing the right front-end technology.",
     "icon": "code",
     "tone": "blue",
-    "order": 3
+    "order": 4
   },
   {
     "id": "consulting",

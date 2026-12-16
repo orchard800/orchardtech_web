@@ -5,5 +5,6 @@ export default defineConfig({
   site: 'https://orchardtech.co.uk',
   output: 'static',
   trailingSlash: 'always',
+  redirects: { '/development/web-application-development/': '/development/apps/' },
   integrations: [react(), mdx()],
 });

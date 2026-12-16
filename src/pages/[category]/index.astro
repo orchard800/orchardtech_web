@@ -1,5 +1,6 @@
 ---
 import {getCollection} from 'astro:content';
+import Development from '../../layouts/Development.astro';
 import ServicePage from '../../layouts/ServicePage.astro';
 export async function getStaticPaths(){
   const entries=await getCollection('services');
@@ -10,4 +11,4 @@ export async function getStaticPaths(){
 }
 const {entry,category,related}=Astro.props;
 ---
-<ServicePage {entry} {category} {related}/>
+{entry.data.category === "development" ? <Development {entry} {related}/> : <ServicePage {entry} {category} {related}/>}

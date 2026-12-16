@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import WorkHero from '../components/heroes/WorkHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import RecentWork from '../components/RecentWork.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+
+type Service = CollectionEntry<'services'>;
+interface Props { entry: Service; related: Service[] }
+const { entry, related } = Astro.props;
+const featured = new Set(['websites', 'apps']);
+const groups = [
+  { title: 'Web & app development', items: related.filter(s => featured.has(s.data.slug)) },
+  { title: 'Behind the scenes', items: related.filter(s => !featured.has(s.data.slug)) }
+];
+---
+<Base home title="Web & app development for agencies" description={entry.data.description}>
+  <WorkHero eyebrow="Development" title="You design it. We build it."
+    description={entry.data.overview} action={{href:'#services', label:'Explore development services'}}>
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" focusable="false">
+      <circle cx="202" cy="130" r="125" stroke-dasharray="2 8" opacity=".38"/>
+      <rect x="20" y="30" width="310" height="188" rx="14" fill="#0d2744"/>
+      <path d="M20 60h310M39 45h1m10 0h1m10 0h1" stroke-width="3"/>
+      <path d="M48 95h80M48 108h58" stroke-width="7"/>
+      <path d="M48 130h95M48 140h78" opacity=".55"/>
+      <rect x="47" y="164" width="56" height="16" rx="8" fill="currentColor"/>
+      <rect x="168" y="82" width="131" height="109" rx="9" fill="#143e65"/>
+      <path d="m217 122-15 15 15 15m33-30 15 15-15 15m-10-38-13 46" stroke-width="4"/>
+      <rect x="282" y="76" width="95" height="167" rx="16" fill="#091c33"/>
+      <path d="M318 87h23M320 232h19"/>
+      {[105,146,187].map(y => <g transform={'translate(295 '+y+')'}>
+        <rect width="69" height="31" rx="6" fill="#143e65" stroke="none"/>
+        <path d="m8 15 4 4 7-8m9 1h30m-30 7h18"/>
+      </g>)}
+    </svg>
+  </WorkHero>
+  <div class="wrap section" id="services">
+    {groups.map(group => (
+      <section>
+        <h2>{group.title}</h2>
+        <div class="grid">
+          {group.items.map(({data}) => (
+            <ServiceCard title={data.title} description={data.description} icon={data.icon}
+              href={'/'+data.category+'/'+data.slug+'/'}/>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+  <RecentWork/>
+  <section class="wrap section brief">
+    <div>
+      <p class="eyebrow">Working with your agency</p>
+      <h2>Before you promise it to a client</h2>
+    </div>
+    <div>
+      <p>“Can customers approve a quote on the website?” sounds simple. Where does the quote come from? Who can approve it? What should happen if the price changes?</p>
+      <p>Bring us into the conversation before you pitch. We’ll work through those questions with you, identify what the existing software can handle and agree what needs building for launch.</p>
+    </div>
+  </section>
+  <ClosingCTA/>
+</Base>
+<style>
+  #services section + section {margin-top:clamp(2rem,4vw,3.5rem)}
+  #services h2 {font-size:clamp(1.65rem,3vw,2.65rem)}
+  .brief {display:grid;gap:1rem 6%;grid-template-columns:1fr 1.1fr}
+  .brief h2 {max-width:18ch;text-wrap:balance}
+  @media(max-width:960px) {
+    .grid,.brief {grid-template-columns:minmax(0,1fr)}
+    .brief h2 {max-width:none;margin-bottom:0}
+  }
+</style>
