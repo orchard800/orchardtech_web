@@ -1,31 +1,36 @@
-<section class="wrap section split" id="example">
-  <div>
-    <p class="eyebrow">A typical workflow</p>
-    <h2>From signed quote to first task</h2>
-    <p>When a client says yes, someone usually has to copy the details into a project, tell the team and chase missing information. Here’s how that could work instead.</p>
-  </div>
-  <ol>
-    <li><h3>Check the quote</h3><p>When the client accepts, look up the quote number. If a project already exists, link to it.</p></li>
-    <li><h3>Set up the job</h3><p>Copy the agreed scope, contact and deadlines into the project template. Assign the first task to the project lead.</p></li>
-    <li><h3>Ask for a decision</h3><p>If a start date is missing, flag it for the lead. Hold the welcome email until they confirm the date.</p></li>
-  </ol>
-</section>
-<section class="estimate">
+<section class="services" id="automation">
   <div class="wrap section split">
     <div>
-      <p class="eyebrow">Time calculator</p>
-      <h2>What could you save in a week?</h2>
-      <p>Pick one task. Count only the minutes you could remove each time, allowing for any checks you’d still make.</p>
+      <p class="eyebrow">How we work</p>
+      <h2>Connecting the tools your team relies on</h2>
+      <p>We start with the people who do the work. Together we follow a real job through your systems, identify where information gets held up and agree which decisions need a person.</p>
+      <p>We then build the connections, using built-in features, n8n or a custom integration. We test the workflow with your team, document how it runs and can look after it as your processes change.</p>
     </div>
-    <form class="panel" id="time-estimate" onsubmit="return false">
-      <label>Tasks per week<input name="tasks" type="number" required min="0" max="1000000" value="30"/></label>
-      <label>Minutes saved per task<input name="minutes" type="number" required min="0" max="10080" step="any" value="5"/></label>
-      <output aria-live="polite">2 hours 30 minutes per week</output>
-      <small>Estimated time saved before setup and maintenance.</small>
-    </form>
+    <div class="panel">
+      <h3>What we can automate</h3>
+      <ul>
+        <li>Route website enquiries to the right person and update your CRM.</li>
+        <li>Set up project folders and tasks when a client accepts a quote.</li>
+        <li>Keep stock levels in sync across online shops.</li>
+        <li>Prepare draft invoices from completed jobs for your team to approve.</li>
+        <li>Pull figures from several systems into a weekly client report.</li>
+      </ul>
+    </div>
   </div>
 </section>
-<section class="wrap section split">
+<section class="wrap section split" id="example">
+  <div>
+    <p class="eyebrow">Example workflow</p>
+    <h2>From signed quote to first task</h2>
+    <p>An agency wants projects ready to start as soon as a quote is approved. The account manager still needs to confirm the start date before the client receives a welcome email.</p>
+  </div>
+  <ol>
+    <li><h3>Check the quote</h3><p>The workflow looks up the accepted quote by reference so a second notification won’t create a duplicate project.</p></li>
+    <li><h3>Set up the project</h3><p>It copies the agreed scope and contact details into the agency’s project template and assigns the first task to the account manager.</p></li>
+    <li><h3>Wait for approval</h3><p>The account manager confirms the date. Only then does the workflow send the welcome email and add the kick-off meeting to the calendar.</p></li>
+  </ol>
+</section>
+<section class="wrap section split case-study">
   <img src="/images/turbokitchen.svg" loading="lazy" alt="TurboKitchen recipe website" width="600" height="290"/>
   <div>
     <p class="eyebrow">Our work · TurboKitchen</p>
@@ -34,44 +39,25 @@
     <a href="/work/turbokitchen/">See how we built it →</a>
   </div>
 </section>
-<script>
-  const form = document.querySelector<HTMLFormElement>('#time-estimate');
-  if (form) {
-    const [tasks, minutes] = form.querySelectorAll('input');
-    const result = form.querySelector('output')!;
-    function update() {
-      if (!tasks.validity.valid || !minutes.validity.valid) {
-        result.value = 'Check both values above.';
-        return;
-      }
-      const total = Math.round(tasks.valueAsNumber * minutes.valueAsNumber);
-      const h = Math.floor(total / 60);
-      const m = total % 60;
-      const hours = h ? h.toLocaleString('en-GB') + (h === 1 ? ' hour' : ' hours') : '';
-      const mins = m || !h ? m + (m === 1 ? ' minute' : ' minutes') : '';
-      result.value = [hours, mins, 'per week'].filter(Boolean).join(' ');
-    }
-    form.addEventListener('input', update);
-    update();
-  }
-</script>
 <style>
   .split {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+  .services {background:#e1f6ed;margin-top:1.5rem}
+  .case-study {border-top:1px solid var(--line)}
   h2 {font-size:clamp(1.8rem,3vw,2.7rem);text-wrap:balance}
-  ol {list-style:none;padding:0;margin:0;counter-reset:step}
-  li {position:relative;padding-left:3.5rem;counter-increment:step}
-  li::before {content:counter(step);position:absolute;left:0;top:0;background:#d6f6e6;color:#075338;font-weight:800;border-radius:50%;width:2.5rem;line-height:2.5rem;text-align:center}
-  li + li {margin-top:1.6rem}
-  li p {margin:0}
-  .estimate {background:#e1f6ed}
+  h3 {font-size:1.3rem}
+  p:last-child {margin:0}
+  .panel {padding:clamp(1.25rem,3vw,2.25rem)}
+  ul,ol {list-style:none;padding:0;margin:0}
+  li {position:relative}
+  ul li {padding:.85rem 0 .85rem 1.6rem;color:var(--muted)}
+  ul li::before {content:'✓';position:absolute;left:0;color:#07624a;font-weight:800}
+  ul li + li {border-top:1px solid var(--line)}
+  ul li:last-child {padding-bottom:0}
+  ol {counter-reset:step}
+  ol li {padding-left:3.5rem;counter-increment:step}
+  ol li::before {content:counter(step);position:absolute;left:0;top:0;background:#d6f6e6;color:#075338;font-weight:800;border-radius:50%;width:2.5rem;line-height:2.5rem;text-align:center}
+  ol li + li {margin-top:1.6rem}
   .eyebrow,a {color:#07624a;font-weight:800}
-  form {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  label {display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;font-weight:650;min-width:0}
-  input {width:100%;min-width:0;border:1px solid #788a96;border-radius:.5rem;font:inherit;font-size:1.2rem;padding:.65rem}
-  output,small {grid-column:1/-1}
-  output {color:#075338;font-weight:800;font-size:1.4rem}
-  small {color:var(--muted)}
   img {width:100%;height:auto;border-radius:var(--radius)}
   @media(max-width:850px){.split {grid-template-columns:1fr;gap:1.4rem}}
-  @media(max-width:500px){form {grid-template-columns:1fr}}
 </style>
