@@ -1,13 +1,104 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ContactHero from '../../components/heroes/ContactHero.astro';
-// Launch checklist: verify the new domain's email service before launch.
+import Recaptcha from '../../components/Recaptcha.astro';
 ---
 <Base title="Contact" description="Talk to Orchard Tech about your next technical project.">
   <ContactHero/>
-  <section class="wrap section">
-    <h2>Get in touch</h2>
-    <p>Tell us what you're working on and where you need technical support.</p>
-    <a class="button" href="mailto:david@orchardtech.co.uk">Email David <span aria-hidden="true">→</span></a>
+  <section class="wrap section contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Tell us about a client brief, a project of your own or a technical issue you’d like help with.</p>
+      <a href="mailto:david@orchardtech.co.uk">
+        david@orchardtech.co.uk
+      </a>
+    </div>
+    <div class="panel">
+      <form id="contact-form" method="post" action="https://auto.orchardtech.net/webhook/orchardtech-contact">
+        <label>Name<input name="name" autocomplete="name" maxlength="100" required /></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+        <label>Company (optional)<input name="company" autocomplete="organization" maxlength="120" /></label>
+        <label>Telephone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
+        <label class="wide">How can we help?
+          <select name="topic" required>
+            <option value="">Choose a subject</option>
+            {['Development','Consulting','Automation','Support','Infrastructure','Other'].map(topic =>
+              <option value={topic}>{topic === 'Other' ? 'Something else' : topic}</option>
+            )}
+          </select>
+        </label>
+        <label class="wide">Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+        <input type="text" hidden name="website" autocomplete="off" tabindex="-1" />
+        <p class="wide">We’ll use these details to respond to your enquiry. Please leave out passwords and other sensitive information.</p>
+        <div class="wide"><Recaptcha action="contact" /></div>
+        <button class="button wide" type="submit" disabled>Send enquiry →</button>
+        <noscript>Please email us directly using the link above.</noscript>
+      </form>
+      <p id="contact-result" role="status" tabindex="-1"></p>
+    </div>
   </section>
 </Base>
+<script>
+  import { prepare, getToken } from '../../lib/recaptcha';
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  if (form) {
+    form.addEventListener('focusin', () => prepare(form), { once: true });
+    const status = document.querySelector<HTMLElement>('#contact-result')!;
+    const button = form.querySelector('button')!;
+    button.disabled = false;
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const body = new URLSearchParams();
+      new FormData(form).forEach((value, key) => body.set(key, String(value).trim()));
+      if (!body.get('name') || !body.get('message')) {
+        status.textContent = 'Please enter your name and message.';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Sending your enquiry…';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      let submitted = false;
+      try {
+        const token = await getToken(form);
+        body.set('g-recaptcha-response', token);
+        submitted = true;
+        const response = await fetch(form.action, {
+          method: 'POST', body, signal: controller.signal, credentials: 'omit', redirect: 'error'
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        form.reset();
+        form.hidden = true;
+        status.textContent = 'Thank you. Your enquiry has been sent to David.';
+        status.focus();
+      } catch {
+        status.textContent = !submitted
+          ? 'The spam check couldn’t load. Please try again or email us directly using the link above.'
+          : 'We couldn’t confirm delivery. Check your details and try again, or email us using the link above.';
+        button.disabled = false;
+      } finally {
+        clearTimeout(timer);
+      }
+    });
+  }
+</script>
+<style>
+  .contact {display:grid;grid-template-columns:1fr 1.65fr;gap:clamp(1.75rem,5vw,5rem);align-items:start}
+  .panel {min-width:0;padding:clamp(1rem,3vw,2.4rem)}
+  form:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+  label {font-weight:650}
+  input,textarea,select {display:block;margin-top:.4rem;min-width:0;width:100%;padding:.8rem;border:1px solid #778ba2;border-radius:.55rem;background:white;color:var(--ink);line-height:1.45;font-family:inherit;font-weight:400;font-size:1rem}
+  input[hidden] {display:none}
+  textarea {resize:vertical}
+  :is(input,textarea,select,button):focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+  .wide {grid-column:1/-1}
+  form p {margin:0;font-size:.93rem}
+  button {border:0;font-family:inherit;font-size:1rem;cursor:pointer;justify-self:start}
+  button:disabled {opacity:.65;cursor:wait}
+  #contact-result:not(:empty) {margin:1rem 0 0;font-weight:650;color:var(--ocean)}
+  @media(max-width:900px){.contact {grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:600px){form:not([hidden]) {grid-template-columns:minmax(0,1fr)}button {justify-self:stretch}}
+  @media(max-width:390px){.contact {width:calc(100% - 2rem)}.panel {padding:.75rem}}
+  @media(max-width:359px){.contact {width:calc(100% - 1rem)}.panel {padding:1rem 0;border:0;background:transparent}}
+</style>
