@@ -9,9 +9,6 @@ import Recaptcha from '../../components/Recaptcha.astro';
     <div>
       <h2>Get in touch</h2>
       <p>Tell us about a client brief, a project of your own or a technical issue you’d like help with.</p>
-      <a href="mailto:david@orchardtech.co.uk">
-        david@orchardtech.co.uk
-      </a>
     </div>
     <div class="panel">
       <form id="contact-form" method="post" action="https://auto.orchardtech.net/webhook/orchardtech-contact">
@@ -32,7 +29,7 @@ import Recaptcha from '../../components/Recaptcha.astro';
         <p class="wide">We’ll use these details to respond to your enquiry. Please leave out passwords and other sensitive information.</p>
         <div class="wide"><Recaptcha action="contact" /></div>
         <button class="button wide" type="submit" disabled>Send enquiry →</button>
-        <noscript>Please email us directly using the link above.</noscript>
+        <noscript>Please enable JavaScript to send your enquiry.</noscript>
       </form>
       <p id="contact-result" role="status" tabindex="-1"></p>
     </div>
@@ -74,8 +71,8 @@ import Recaptcha from '../../components/Recaptcha.astro';
         status.focus();
       } catch {
         status.textContent = !submitted
-          ? 'The spam check couldn’t load. Please try again or email us directly using the link above.'
-          : 'We couldn’t confirm delivery. Check your details and try again, or email us using the link above.';
+          ? 'The spam check couldn’t load. Please refresh the page and try again.'
+          : 'We couldn’t confirm delivery. Check your details and try again.';
         button.disabled = false;
       } finally {
         clearTimeout(timer);
