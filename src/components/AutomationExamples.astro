@@ -1,0 +1,77 @@
+<section class="wrap section split" id="example">
+  <div>
+    <p class="eyebrow">A typical workflow</p>
+    <h2>From signed quote to first task</h2>
+    <p>When a client says yes, someone usually has to copy the details into a project, tell the team and chase missing information. Here’s how that could work instead.</p>
+  </div>
+  <ol>
+    <li><h3>Check the quote</h3><p>When the client accepts, look up the quote number. If a project already exists, link to it.</p></li>
+    <li><h3>Set up the job</h3><p>Copy the agreed scope, contact and deadlines into the project template. Assign the first task to the project lead.</p></li>
+    <li><h3>Ask for a decision</h3><p>If a start date is missing, flag it for the lead. Hold the welcome email until they confirm the date.</p></li>
+  </ol>
+</section>
+<section class="estimate">
+  <div class="wrap section split">
+    <div>
+      <p class="eyebrow">Time calculator</p>
+      <h2>What could you save in a week?</h2>
+      <p>Pick one task. Count only the minutes you could remove each time, allowing for any checks you’d still make.</p>
+    </div>
+    <form class="panel" id="time-estimate" onsubmit="return false">
+      <label>Tasks per week<input name="tasks" type="number" required min="0" max="1000000" value="30"/></label>
+      <label>Minutes saved per task<input name="minutes" type="number" required min="0" max="10080" step="any" value="5"/></label>
+      <output aria-live="polite">2 hours 30 minutes per week</output>
+      <small>Estimated time saved before setup and maintenance.</small>
+    </form>
+  </div>
+</section>
+<section class="wrap section split">
+  <img src="/images/turbokitchen.svg" loading="lazy" alt="TurboKitchen recipe website" width="600" height="290"/>
+  <div>
+    <p class="eyebrow">Our work · TurboKitchen</p>
+    <h2>One recipe, several publishing dates</h2>
+    <p>A recipe might go live in September and appear on social media three months later. TurboKitchen takes the photo and recipe from one record, schedules the post and logs each appearance separately.</p>
+    <a href="/work/turbokitchen/">See how we built it →</a>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#time-estimate');
+  if (form) {
+    const [tasks, minutes] = form.querySelectorAll('input');
+    const result = form.querySelector('output')!;
+    function update() {
+      if (!tasks.validity.valid || !minutes.validity.valid) {
+        result.value = 'Check both values above.';
+        return;
+      }
+      const total = Math.round(tasks.valueAsNumber * minutes.valueAsNumber);
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      const hours = h ? h.toLocaleString('en-GB') + (h === 1 ? ' hour' : ' hours') : '';
+      const mins = m || !h ? m + (m === 1 ? ' minute' : ' minutes') : '';
+      result.value = [hours, mins, 'per week'].filter(Boolean).join(' ');
+    }
+    form.addEventListener('input', update);
+    update();
+  }
+</script>
+<style>
+  .split {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+  h2 {font-size:clamp(1.8rem,3vw,2.7rem);text-wrap:balance}
+  ol {list-style:none;padding:0;margin:0;counter-reset:step}
+  li {position:relative;padding-left:3.5rem;counter-increment:step}
+  li::before {content:counter(step);position:absolute;left:0;top:0;background:#d6f6e6;color:#075338;font-weight:800;border-radius:50%;width:2.5rem;line-height:2.5rem;text-align:center}
+  li + li {margin-top:1.6rem}
+  li p {margin:0}
+  .estimate {background:#e1f6ed}
+  .eyebrow,a {color:#07624a;font-weight:800}
+  form {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  label {display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;font-weight:650;min-width:0}
+  input {width:100%;min-width:0;border:1px solid #788a96;border-radius:.5rem;font:inherit;font-size:1.2rem;padding:.65rem}
+  output,small {grid-column:1/-1}
+  output {color:#075338;font-weight:800;font-size:1.4rem}
+  small {color:var(--muted)}
+  img {width:100%;height:auto;border-radius:var(--radius)}
+  @media(max-width:850px){.split {grid-template-columns:1fr;gap:1.4rem}}
+  @media(max-width:500px){form {grid-template-columns:1fr}}
+</style>
