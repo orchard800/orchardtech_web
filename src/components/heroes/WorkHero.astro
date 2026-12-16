@@ -6,11 +6,12 @@ interface Props {
   title: string;
   description: string;
   tone?: 'blue' | 'green';
+  action?: { href: string; label: string };
   project?: boolean;
   website?: string;
   image?: string;
 }
-const { eyebrow, title, description, tone = 'blue', project, website, image } = Astro.props;
+const { eyebrow, title, description, tone = 'blue', project, action, website, image } = Astro.props;
 const illustrated = image || Astro.slots.has('default');
 ---
 <section class:list={['ot-hero', 'work-hero', tone]} aria-labelledby="work-title">
@@ -23,7 +24,7 @@ const illustrated = image || Astro.slots.has('default');
         {website && <a class="button" href={website}>Visit {title} <span aria-hidden="true">↗</span></a>}
         {project
           ? <a class="back" href="/work/">← All work</a>
-          : <a class="button" href="#projects">Explore our projects <span aria-hidden="true">↓</span></a>}
+          : <a class="button" href={action?.href ?? "#projects"}>{action?.label ?? "Explore our projects"} <span aria-hidden="true">↓</span></a>}
       </div>
     </div>
     {illustrated && <div class="visual" aria-hidden="true">{image ? <img src={image} alt="" width="600" height="290"/> : <slot/>}</div>}
