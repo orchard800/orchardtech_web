@@ -107,11 +107,25 @@
     "category": "consulting",
     "slug": "consulting",
     "title": "Consulting",
-    "description": "Clear, practical advice on technology, integration and automation.",
-    "overview": "Find a sensible route from business requirements to technology that actually works.",
+    "description": "Independent technical advice for agencies and businesses deciding what to build, connect or replace.",
+    "overview": "Should you build it, buy it or keep what you have?",
     "icon": "layers",
     "tone": "blue",
-    "order": 1
+    "order": 1,
+    "faq": [
+      {
+        "question": "Can you help before we quote for a client project?",
+        "answer": "Yes. Bring the brief and any assumptions behind your estimate. We’ll check the difficult parts, flag dependencies and suggest questions to settle with the client before you commit."
+      },
+      {
+        "question": "Do we need a technical brief?",
+        "answer": "A recent example of the problem is enough. Show us where a customer gets stuck or where a colleague has to step in. We’ll work out what information we need from there."
+      },
+      {
+        "question": "Can our own team do the work?",
+        "answer": "Yes. We can leave you with a prioritised plan for your team or supplier, work alongside them or take on the build ourselves."
+      }
+    ]
   },
   {
     "id": "consulting--technical-strategy",
@@ -119,7 +133,7 @@
     "category": "consulting",
     "slug": "technical-strategy",
     "title": "Technical strategy",
-    "description": "Practical guidance on technology decisions, priorities and next steps.",
+    "description": "Decide which changes to fund first and what can wait until you have more evidence.",
     "overview": "Make informed choices before committing time and budget to a solution.",
     "icon": "layers",
     "tone": "blue",
@@ -131,11 +145,29 @@
     "category": "consulting",
     "slug": "business-process-automation",
     "title": "Business process automation",
-    "description": "Identify repetitive work and connect the tools that can automate it.",
-    "overview": "Free up time for valuable work by reducing unnecessary manual steps.",
+    "description": "Connect your existing tools so enquiries, approvals and updates move between them without repeated data entry.",
+    "overview": "How many times do you enter the same details?",
     "icon": "layers",
-    "tone": "blue",
-    "order": 1
+    "tone": "green",
+    "order": 1,
+    "faq": [
+      {
+        "question": "What should we automate first?",
+        "answer": "Look for a frequent task with a clear starting point and a predictable result. If nobody uses the report your team spends Friday compiling, stop producing it before paying to automate it."
+      },
+      {
+        "question": "Will we need to change software?",
+        "answer": "We check what your current tools can do first. A built-in rule may be enough. For more involved workflows we can connect systems through their APIs using tools such as n8n, or build a custom integration."
+      },
+      {
+        "question": "What happens if a connection fails?",
+        "answer": "We agree who gets alerted and what they need to see. We test interruptions and repeat submissions so a retry can pick up unfinished work without creating a second order or sending the same email twice."
+      },
+      {
+        "question": "Can we keep a person in the loop?",
+        "answer": "Yes. A workflow can prepare a quote, collect the supporting details and wait for a named approver. Your team still decides when it goes to the customer."
+      }
+    ]
   },
   {
     "id": "consulting--systems-architecture",
@@ -143,7 +175,7 @@
     "category": "consulting",
     "slug": "systems-architecture",
     "title": "Systems architecture",
-    "description": "Plan how applications, infrastructure and data fit together.",
+    "description": "Work out which system should hold each record and how changes reach the other tools your team uses.",
     "overview": "Build a clearer technical foundation that can evolve as requirements change.",
     "icon": "layers",
     "tone": "blue",
@@ -155,7 +187,7 @@
     "category": "consulting",
     "slug": "ai-integration",
     "title": "AI integration",
-    "description": "Explore practical ways to incorporate AI into existing processes and applications.",
+    "description": "Test AI on a task such as sorting enquiries. Compare its results with a simple rule and decide where people need to check its work.",
     "overview": "Focus on useful, measurable improvements rather than technology for its own sake.",
     "icon": "layers",
     "tone": "blue",

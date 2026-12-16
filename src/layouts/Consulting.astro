@@ -1,0 +1,108 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import WorkHero from '../components/heroes/WorkHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import AutomationExamples from '../components/AutomationExamples.astro';
+
+type Entry = CollectionEntry<'services'>;
+interface Props { entry: Entry; category: Entry; related: Entry[] }
+const { entry, category, related } = Astro.props;
+const { data } = entry;
+const automation = data.kind === 'service';
+const action = automation
+  ? {href:'#example', label:'See an example'}
+  : {href:'#advice', label:'Explore consulting services'};
+---
+<Base home title={automation ? data.title : 'Technology consulting for agencies and businesses'} description={data.description}>
+  <WorkHero eyebrow={data.title} title={data.overview} tone={data.tone} action={action}
+    description={automation
+      ? 'Let your tools pass information between them. We’ll help you cut out the copying and keep your team in charge of approvals.'
+      : 'Bring us a client brief or a problem in your own business. We’ll compare the options, explain the costs and give you a plan your team can act on.'}>
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" focusable="false">
+      {automation ? (
+        <>
+          <path d="M84 130H274M200 166v38h99" stroke-dasharray="5 6"/>
+          <rect x="12" y="90" width="80" height="80" rx="16" fill="#103b36"/>
+          <path d="M32 112h40m-40 15h25m-25 15h31M108 123l7 7-7 7"/>
+          <path d="M200 72l58 58-58 58-58-58Z" fill="#175342"/>
+          <path d="M180 130l14 14 26-29" stroke-width="4"/>
+          <rect x="303" y="29" width="83" height="62" rx="12"/>
+          <path d="M274 130V60h29m-13-7 7 7-7 7m27-21 28 20 27-20M274 130h-16"/>
+          <rect x="303" y="174" width="83" height="60" rx="12"/>
+          <circle cx="345" cy="194" r="8"/><path d="M328 219q17-25 34 0m-72-22 7 7-7 7"/>
+        </>
+      ) : (
+        <>
+          <circle cx="200" cy="130" r="116" stroke-dasharray="2 8" opacity=".5"/>
+          <circle cx="200" cy="130" r="94" fill="#113555"/>
+          <path d="M200 36v15m0 158v15M106 130h15m158 0h15"/>
+          <path d="M253 77l-34 72-72 34 34-72Z" fill="#1c5485"/>
+          <path d="M253 77l-34 72-38-38Z" fill="currentColor"/>
+          <circle cx="200" cy="130" r="10" fill="#0a2039"/>
+        </>
+      )}
+    </svg>
+  </WorkHero>
+  {automation && <nav class="wrap back" aria-label="Parent service"><a href={'/'+category.data.slug+'/'}>← All consulting services</a></nav>}
+  {automation && <AutomationExamples/>}
+  <section class="wrap section" id="advice">
+    <p class="eyebrow">Consulting</p>
+    <h2>{automation ? 'Related services' : 'Where do you need a second opinion?'}</h2>
+    <div class:list={['grid', {pair: !automation}]}>
+      {related.map(({data: service}) => (
+        <ServiceCard title={service.title} description={service.description} icon={service.icon}
+          href={'/'+service.category+'/'+service.slug+'/'}/>
+      ))}
+    </div>
+  </section>
+  {!automation && (
+    <section class="decision">
+      <div class="wrap section split">
+        <div>
+          <p class="eyebrow">An example brief</p>
+          <h2>“Do we need a new booking system?”</h2>
+          <p>A client wants a rebuild because staff spend hours reconciling bookings. We’d start by following one booking from the website to the front desk.</p>
+        </div>
+        <div>
+          <h3>Find the cause</h3>
+          <p>If the website already captures every detail but staff retype it into a calendar, the gap may be the connection between the two.</p>
+          <h3>Compare the options</h3>
+          <p>We’d check whether the existing calendar integration handles changes and cancellations, then compare the cost of fixing it with the cost of moving systems and retraining staff.</p>
+          <h3>Agree a first step</h3>
+          <p>You get a written recommendation, the risks behind it and a test your team can run before committing to a full rollout.</p>
+        </div>
+      </div>
+    </section>
+  )}
+  <section class="wrap section split">
+    <div><p class="eyebrow">Common questions</p><h2>Before you get started</h2></div>
+    <div>
+      {data.faq.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+    </div>
+  </section>
+  <section class="wrap closing">
+    <div>
+      <h2>{automation ? 'Which task keeps coming back?' : 'What are you trying to decide?'}</h2>
+      <p>{automation ? 'Tell us what starts the task, which tools you use and where someone has to step in.' : 'Send us the decision you’re facing and any options you’ve already considered.'}</p>
+    </div>
+    <a class="button" href="/contact/">{automation ? 'Discuss a workflow' : 'Talk it through'} →</a>
+  </section>
+</Base>
+<style>
+  h2 {font-size:clamp(1.8rem,3vw,2.7rem);text-wrap:balance}
+  .back {padding-top:1.5rem;font-weight:700}
+  .pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .decision {background:#e6eff9}
+  .split {display:grid;grid-template-columns:1fr 1.25fr;gap:2rem 7%}
+  h3 {font-size:1.3rem}
+  h3:not(:first-child) {margin-top:1.6rem}
+  p:last-child {margin:0}
+  details {border-bottom:1px solid #b9c9da}
+  summary {padding:1rem 0;cursor:pointer;font-weight:750}
+  details p:last-child {margin-bottom:1rem}
+  .closing {display:flex;gap:1.5rem;align-items:center;justify-content:space-between;background:var(--ocean);padding:clamp(1.4rem,4vw,3rem);color:white;border-radius:var(--radius);margin-bottom:2rem}
+  .closing p {color:var(--paper);max-width:58ch}
+  .button {flex:none}
+  @media(max-width:900px){.grid,.pair,.split {grid-template-columns:1fr}.closing {flex-direction:column;align-items:start}}
+</style>
