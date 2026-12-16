@@ -15,11 +15,24 @@ const caseStudies=defineCollection({loader:glob({pattern:'**/*.{md,mdx}',base:'.
     }).optional()
   })
 });
+const serviceCategory = z.enum(['development','consulting','support','infrastructure']);
+const testimonials = defineCollection({
+  loader: file('src/content/testimonials.json'),
+  schema: z.object({
+    quote: z.string().trim().min(1),
+    name: z.string().trim().min(1),
+    role: z.string().optional(),
+    company: z.string().optional(),
+    categories: z.array(serviceCategory).min(1),
+    approved: z.boolean().default(false),
+    order: z.number().int().default(0),
+  })
+});
 const services=defineCollection({
   loader:file('src/content/services.json'),
   schema:z.object({
     kind:z.enum(['category','service']),
-    category:z.enum(['development','consulting','support','infrastructure']),
+    category:serviceCategory,
     slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     title:z.string(),description:z.string(),overview:z.string(),
     icon:z.enum(['code','layers','support','server']),
@@ -29,4 +42,4 @@ const services=defineCollection({
     faq:z.array(z.object({question:z.string(),answer:z.string()})).default([]),
   })
 });
-export const collections={blog,caseStudies,services};
+export const collections={blog,caseStudies,services,testimonials};
