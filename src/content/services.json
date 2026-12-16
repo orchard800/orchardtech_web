@@ -146,14 +146,14 @@
     "slug": "business-process-automation",
     "title": "Business process automation",
     "description": "Connect your existing tools so enquiries, approvals and updates move between them without repeated data entry.",
-    "overview": "How many times do you enter the same details?",
+    "overview": "Automation for the way your team works",
     "icon": "layers",
     "tone": "green",
     "order": 1,
     "faq": [
       {
         "question": "What should we automate first?",
-        "answer": "Look for a frequent task with a clear starting point and a predictable result. If nobody uses the report your team spends Friday compiling, stop producing it before paying to automate it."
+        "answer": "We compare how often each task happens, how much time it takes and what a missed step costs. A single missed enquiry can matter more than a dozen routine updates. We use that comparison to recommend where to start."
       },
       {
         "question": "Will we need to change software?",

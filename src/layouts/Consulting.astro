@@ -11,13 +11,13 @@ const { entry, category, related } = Astro.props;
 const { data } = entry;
 const automation = data.kind === 'service';
 const action = automation
-  ? {href:'#example', label:'See an example'}
+  ? {href:'#automation', label:'What we automate'}
   : {href:'#advice', label:'Explore consulting services'};
 ---
 <Base home title={automation ? data.title : 'Technology consulting for agencies and businesses'} description={data.description}>
   <WorkHero eyebrow={data.title} title={data.overview} tone={data.tone} action={action}
     description={automation
-      ? 'Let your tools pass information between them. We’ll help you cut out the copying and keep your team in charge of approvals.'
+      ? 'We design, build and support automations that connect the software you and your clients already use, from the first enquiry through to invoicing.'
       : 'Bring us a client brief or a problem in your own business. We’ll compare the options, explain the costs and give you a plan your team can act on.'}>
     <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" focusable="false">
       {automation ? (
@@ -83,8 +83,8 @@ const action = automation
   </section>
   <section class="wrap closing">
     <div>
-      <h2>{automation ? 'Which task keeps coming back?' : 'What are you trying to decide?'}</h2>
-      <p>{automation ? 'Tell us what starts the task, which tools you use and where someone has to step in.' : 'Send us the decision you’re facing and any options you’ve already considered.'}</p>
+      <h2>{automation ? 'Let’s talk about your process' : 'What are you trying to decide?'}</h2>
+      <p>{automation ? 'Bring us a client brief or a process you’d like to improve in your own business. We’ll help you work out what’s worth automating.' : 'Send us the decision you’re facing and any options you’ve already considered.'}</p>
     </div>
     <a class="button" href="/contact/">{automation ? 'Discuss a workflow' : 'Talk it through'} →</a>
   </section>
