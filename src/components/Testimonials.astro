@@ -1,0 +1,58 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+type Service = CollectionEntry<'services'>['data'];
+interface Props {
+  category?: Service['category'];
+  ids?: string[];
+  heading?: string;
+  tone?: Service['tone'];
+  limit?: number;
+}
+
+const { category, ids, heading = 'What our clients say', tone = 'blue', limit = 3 } = Astro.props;
+const matches = await getCollection('testimonials', ({ id, data }) =>
+  data.approved && (!category || data.categories.includes(category)) && (!ids || ids.includes(id))
+);
+const quotes = matches.sort((a, b) => ids
+  ? ids.indexOf(a.id) - ids.indexOf(b.id)
+  : a.data.order - b.data.order || a.id.localeCompare(b.id)
+).slice(0, Math.max(0, limit));
+---
+{quotes.length > 0 && (
+  <section class:list={['testimonials', tone]} aria-label={heading}>
+    <div class="wrap section">
+      <h2>{heading}</h2>
+      <div class:list={['quotes', { single: quotes.length === 1 }]}>
+        {quotes.map(({ data }) => (
+          <figure>
+            <svg aria-hidden="true" viewBox="0 0 40 30" width="40" height="30" fill="currentColor">
+              <path d="M0 29V17Q0 4 16 1v6Q8 9 8 16h8v13ZM22 29V17Q22 4 38 1v6q-8 2-8 9h8v13Z"/>
+            </svg>
+            <blockquote>{data.quote}</blockquote>
+            <figcaption>
+              <strong>{data.name}</strong>
+              <span>{[data.role, data.company].filter(Boolean).join(', ')}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .testimonials {--highlight:var(--deep);background:#eaf3fc}
+  .green {--highlight:#08745b;background:#e6f6f0}
+  h2 {font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1em}
+  .quotes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.2rem}
+  figure {display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:clamp(1.3rem,3vw,2.25rem);background:white;border:1px solid var(--line);border-radius:var(--radius);overflow-wrap:anywhere}
+  svg {color:var(--highlight);margin-bottom:1.1rem}
+  blockquote {margin:0 0 1.5rem;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5;letter-spacing:-.015em}
+  figcaption {margin-top:auto;border-left:3px solid var(--highlight);padding-left:.9rem;color:var(--muted);font-size:.95rem;max-width:100%}
+  strong {display:block;color:var(--ink);font-size:1rem}
+  .single blockquote {max-width:55ch;font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.4}
+  @media(min-width:740px) and (max-width:1140px) {
+    .quotes:not(.single) {grid-template-columns:repeat(2,minmax(0,1fr))}
+    figure:last-child:nth-child(3) {grid-column:1/-1}
+  }
+</style>
