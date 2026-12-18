@@ -199,8 +199,8 @@
     "category": "support",
     "slug": "support",
     "title": "Support",
-    "description": "Expert support and technical rescue when things aren't working as they should.",
-    "overview": "Get an experienced technical partner involved when your team needs extra expertise.",
+    "description": "Technical support for businesses that need specialist expertise or an extra pair of hands.",
+    "overview": "Technical backup when you need it",
     "icon": "support",
     "tone": "green",
     "order": 2
@@ -216,42 +216,6 @@
     "icon": "support",
     "tone": "green",
     "order": 0
-  },
-  {
-    "id": "support--agency-technical-support",
-    "kind": "service",
-    "category": "support",
-    "slug": "agency-technical-support",
-    "title": "Agency technical support",
-    "description": "Extra technical expertise for digital agencies when a project needs it.",
-    "overview": "Extend your team's capabilities while keeping your client relationship front and centre.",
-    "icon": "support",
-    "tone": "green",
-    "order": 1
-  },
-  {
-    "id": "support--application-maintenance",
-    "kind": "service",
-    "category": "support",
-    "slug": "application-maintenance",
-    "title": "Application maintenance",
-    "description": "Help keeping existing applications maintainable and working as intended.",
-    "overview": "Address technical debt, defects and updates in a planned way.",
-    "icon": "support",
-    "tone": "green",
-    "order": 2
-  },
-  {
-    "id": "support--performance-optimisation",
-    "kind": "service",
-    "category": "support",
-    "slug": "performance-optimisation",
-    "title": "Performance optimisation",
-    "description": "Investigate slow websites, applications and underlying systems.",
-    "overview": "Identify bottlenecks and prioritise improvements that make a practical difference.",
-    "icon": "support",
-    "tone": "green",
-    "order": 3
   },
   {
     "id": "infrastructure",
