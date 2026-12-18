@@ -1,5 +1,6 @@
 ---
 import {getCollection} from 'astro:content';
+import TechnicalRescue from '../../layouts/TechnicalRescue.astro';
 import Consulting from '../../layouts/Consulting.astro';
 import ServicePage from '../../layouts/ServicePage.astro';
 export async function getStaticPaths(){
@@ -15,6 +16,8 @@ export async function getStaticPaths(){
 }
 const {entry,category,related}=Astro.props;
 ---
-{entry.id === 'consulting--business-process-automation'
+{entry.id === 'support--technical-rescue'
+  ? <TechnicalRescue {entry}/>
+  : entry.id === 'consulting--business-process-automation'
   ? <Consulting {entry} {category} {related}/>
   : <ServicePage {entry} {category} {related}/>}

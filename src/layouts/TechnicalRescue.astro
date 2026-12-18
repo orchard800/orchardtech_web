@@ -1,0 +1,100 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import WorkHero from '../components/heroes/WorkHero.astro';
+
+interface Props { entry: CollectionEntry<'services'> }
+const { data } = Astro.props.entry;
+const stages = [
+  ['Trace the problem', 'We follow the work through your website, software and suppliers. We check what you can access, what runs where and which parts of the business would be affected by a change.'],
+  ['Agree what to fix first', 'We explain what we found, what can wait and what each option involves. You decide how far to take the work before we make changes.'],
+  ['Make and test the repair', 'We check backups, agree how to roll back and test changes away from the live system where possible. Then we check the result with the people who use it.'],
+  ['Hand back control', 'We document how the system fits together, what changed and what to do if the fault returns. Your team or your chosen supplier can take it from there.'],
+];
+---
+<Base home title="Technical rescue for inherited websites and software" description={data.description}>
+  <WorkHero eyebrow={data.title} title={data.overview} tone={data.tone} hideActions
+    description="The developer has moved on, the handover never happened and every update feels like a gamble. We work out how your system runs, fix the parts causing trouble and leave your team able to look after it.">
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <circle cx="200" cy="130" r="121" opacity=".3" stroke-dasharray="3 8"/>
+      <path d="M91 65h36q16 0 16 16v49h114V81q0-16 16-16h36M91 195h36q16 0 16-16v-49m114 0v49q0 16 16 16h36" opacity=".7"/>
+      <g fill="#0c3432">
+        <rect x="17" y="38" width="74" height="54" rx="9"/>
+        <rect x="309" y="38" width="74" height="54" rx="9"/>
+        <rect x="17" y="168" width="74" height="54" rx="9"/>
+        <rect x="309" y="168" width="74" height="54" rx="9"/>
+      </g>
+      <path d="M17 54h74M28 46h1m7 0h1M33 66h42M33 77h23M338 54l-11 11 11 11m16-22 11 11-11 11M350 50l-8 30M33 187h42m-42 16h42m-8-16h1m-1 16h1"/>
+      <ellipse cx="346" cy="184" rx="18" ry="6"/>
+      <path d="M328 184v22c0 8 36 8 36 0v-22m-36 11c0 8 36 8 36 0"/>
+      <circle cx="200" cy="130" r="58" fill="#0d3935"/>
+      <circle cx="200" cy="130" r="44" fill="currentColor" fill-opacity=".12"/>
+      <path d="m180 130 14 14 27-30" stroke-width="5"/>
+    </svg>
+  </WorkHero>
+  <section class="wrap section split">
+    <div>
+      <p class="eyebrow">When to bring us in</p>
+      <h2>What would happen if the workaround stopped working?</h2>
+      <p>Perhaps one person knows how to restart the booking system. Or your website is stuck on an old version because the last update broke the checkout.</p>
+      <p>Start by showing us what your team does on a normal day and where things go wrong. We can piece together the technical details even if there’s no documentation.</p>
+    </div>
+    <aside class="panel example">
+      <p class="eyebrow">An example</p>
+      <h3>Orders arrive. Invoices sometimes don’t.</h3>
+      <p>Every Friday, someone compares the online shop with the accounts package and types in the missing orders.</p>
+      <p>We’d compare a missing order with a successful one and trace both through the connection. If the accounts package timed out, did it still create the invoice?</p>
+      <p>That answer matters. Simply resending every failed order could invoice a customer twice.</p>
+    </aside>
+  </section>
+  <section class="process">
+    <div class="wrap section">
+      <p class="eyebrow">How we work</p>
+      <h2>From investigation to handover</h2>
+      <ol>
+        {stages.map(([title, text], index) => (
+          <li><span aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="wrap section split">
+    <div>
+      <p class="eyebrow">Your options</p>
+      <h2>Do we need to rebuild?</h2>
+    </div>
+    <div>
+      <p>Often a targeted repair is enough. If the website still works well and the fault sits in the connection to your accounts package, we can replace that connection and keep the rest.</p>
+      <p>If the underlying software is no longer supported, we’ll compare the costs and risks of keeping it running with moving to something new. You can use the assessment to plan the work with us or another supplier.</p>
+    </div>
+  </section>
+  <section class="wrap invitation">
+    <div>
+      <h2>What’s become difficult to manage?</h2>
+      <p>Tell us what the system does, who relies on it and what’s going wrong. A short description is enough to start.</p>
+    </div>
+    <a class="button" href="/contact/">Talk to us about your system <span aria-hidden="true">→</span></a>
+  </section>
+  <nav class="wrap" aria-label="Related services"><a href="/support/">← All technical support</a></nav>
+</Base>
+<style>
+  .split, ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,5rem)}
+  .split {align-items:center}
+  h2,h3 {text-wrap:balance}
+  .eyebrow {color:#08755c}
+  p:last-child, .split h2:last-child {margin-bottom:0}
+  .example {padding:clamp(1.25rem,3vw,2.6rem);border-top:4px solid var(--mint)}
+  .example h3 {font-size:clamp(1.5rem,2.2vw,2rem)}
+  .process {background:white}
+  ol {list-style:none;margin:2.5rem 0 0;padding:0;gap:2rem}
+  li {border-top:1px solid var(--line);padding-top:1rem}
+  li span {display:block;color:#08755c;font-weight:800;margin-bottom:.75rem}
+  .invitation {display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:linear-gradient(115deg,var(--ink),#094b42);border-radius:var(--radius);color:white;padding:clamp(1.4rem,4vw,3.5rem)}
+  .invitation h2 {font-size:clamp(1.8rem,3vw,2.65rem)}
+  .invitation p {color:var(--paper);max-width:56ch}
+  .button {flex:none;max-width:100%;text-align:center}
+  nav {padding-block:1.8rem;font-weight:700}
+  @media(min-width:1100px){ol {grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:900px){.invitation {flex-direction:column;align-items:flex-start}}
+  @media(max-width:760px){.split,ol {grid-template-columns:1fr;gap:1.5rem}}
+</style>
