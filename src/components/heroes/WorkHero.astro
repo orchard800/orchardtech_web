@@ -7,11 +7,12 @@ interface Props {
   description: string;
   tone?: 'blue' | 'green';
   action?: { href: string; label: string };
+  hideActions?: boolean;
   project?: boolean;
   website?: string;
   image?: string;
 }
-const { eyebrow, title, description, tone = 'blue', project, action, website, image } = Astro.props;
+const { eyebrow, title, description, tone = 'blue', hideActions = false, project, action, website, image } = Astro.props;
 const illustrated = image || Astro.slots.has('default');
 ---
 <section class:list={['ot-hero', 'work-hero', tone]} aria-labelledby="work-title">
@@ -20,12 +21,12 @@ const illustrated = image || Astro.slots.has('default');
       <p class="hero-kicker">{eyebrow}</p>
       <h1 id="work-title">{title}</h1>
       <p class="hero-lead">{description}</p>
-      <div class="actions">
+      {!hideActions && <div class="actions">
         {website && <a class="button" href={website}>Visit {title} <span aria-hidden="true">↗</span></a>}
         {project
           ? <a class="back" href="/work/">← All work</a>
           : <a class="button" href={action?.href ?? "#projects"}>{action?.label ?? "Explore our projects"} <span aria-hidden="true">↓</span></a>}
-      </div>
+      </div>}
     </div>
     {illustrated && <div class="visual" aria-hidden="true">{image ? <img src={image} alt="" width="600" height="290"/> : <slot/>}</div>}
   </div>
@@ -42,6 +43,7 @@ const illustrated = image || Astro.slots.has('default');
   .illustrated {grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
   .work-hero .hero-kicker,.visual {color:var(--accent)}
   h1,.button {overflow-wrap:anywhere}
+  .work-hero .hero-lead:last-child {margin-bottom:0}
   .actions {display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap}
   .button {background:var(--accent)}
   .button:hover {background:white}
