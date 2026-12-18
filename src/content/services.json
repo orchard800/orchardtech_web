@@ -211,8 +211,8 @@
     "category": "support",
     "slug": "technical-rescue",
     "title": "Technical rescue",
-    "description": "Investigate broken applications, integrations and difficult technical problems.",
-    "overview": "Understand what has gone wrong, agree a recovery plan and tackle the underlying issue.",
+    "description": "We help businesses take control of inherited websites, applications and integrations, from tracing recurring faults to planning a safe handover.",
+    "overview": "Get a fragile system back under control",
     "icon": "support",
     "tone": "green",
     "order": 0
