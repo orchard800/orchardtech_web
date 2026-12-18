@@ -4,7 +4,13 @@ import ServiceCard from './ServiceCard.astro';
 import ResultsBanner from './ResultsBanner.astro';
 import RecentWork from './RecentWork.astro';
 import ClosingCTA from './ClosingCTA.astro';
+const homeDescriptions: Record<string, string> = {
+  development: 'Build a website, customer portal or tool your team can use every day.',
+  consulting: 'Work out what to build, what to fix first and what you can leave alone.',
+  support: 'Get remote help with a broken website, email problem or system nobody wants to touch.',
+  infrastructure: 'Get help choosing, setting up and looking after the hosting your business runs on.',
+};
 const services=(await getCollection('services',entry=>entry.data.kind==='category')).sort((a,b)=>a.data.order-b.data.order);
 ---
-<section class="wrap section" id="services"><p class="eyebrow">What we do</p><h2>Practical technology<br class="desktop-break"/> that delivers <span class="accent under">real results</span></h2><div class="services">{services.map(service=><ServiceCard title={service.data.title} description={service.data.description} icon={service.data.icon} href={'/'+service.data.slug+'/'}/>)}</div><ResultsBanner/></section><RecentWork/><ClosingCTA/>
+<section class="wrap section" id="services"><p class="eyebrow">What we do</p><h2>What can we <span class="accent under">help with?</span></h2><div class="services">{services.map(service=><ServiceCard title={service.data.title} description={homeDescriptions[service.data.slug] ?? service.data.description} icon={service.data.icon} href={'/'+service.data.slug+'/'}/>)}</div><ResultsBanner home/></section><RecentWork/><ClosingCTA home/>
 <style>.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin-top:2rem}@media(max-width:1023px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.services{grid-template-columns:1fr;gap:.65rem;margin-top:1.25rem}.desktop-break{display:none}}</style>

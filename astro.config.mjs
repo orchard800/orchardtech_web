@@ -10,7 +10,7 @@ const sitemap = {
   name: 'orchard-sitemap',
   hooks: {
     async 'astro:build:done'({ pages, dir }) {
-      const urls = new Set(pages.map(({ pathname }) => new URL(pathname, site).href));
+      const urls = new Set(pages.filter(({ pathname }) => !pathname.replace(/^\//, '').startsWith('hero-preview/')).map(({ pathname }) => new URL(pathname, site).href));
       for (const path of [...Object.keys(redirects), '/404/', '/500/']) {
         urls.delete(new URL(path, site).href);
       }
