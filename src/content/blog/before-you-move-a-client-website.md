@@ -5,7 +5,7 @@ date: 2026-12-19
 draft: false
 ---
 
-The new site looks good. The client has signed it off. Then comes the sentence that can swallow an afternoon: “We just need to point the domain at it.”
+The new site looks great! The client has signed it off. Then comes the sentence that can swallow an afternoon: “We just need to point the domain at it.”
 
 The person who can edit the old website may not be able to change its DNS. The person who renews the domain may not control the mailboxes. And the login somebody remembers may belong to a former supplier. These are different jobs. On a good day, one person knows who does all three. Don’t assume it.
 
