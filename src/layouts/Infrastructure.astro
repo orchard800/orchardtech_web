@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import WorkHero from '../components/heroes/WorkHero.astro';
+
+type Service = CollectionEntry<'services'>;
+interface Props { entry: Service; related: Service[] }
+const { entry: { data }, related } = Astro.props;
+const hub = data.kind === 'category';
+const sections = hub ? [...new Set(related.map(item => item.data.group))] : [data.group];
+---
+<Base home title={hub ? 'Infrastructure services for agencies and businesses' : data.title} description={data.description}>
+  <WorkHero eyebrow="Infrastructure" title={hub ? data.overview : data.title} tone="green" hideActions={!hub} action={{href:"#services",label:"Explore infrastructure services"}}
+    description={hub ? 'We plan, move and manage the servers, websites, email and applications your team depends on. Bring us in for one project or give us ongoing responsibility for the day-to-day running of your systems.' : data.description}>
+    <svg viewBox="0 0 400 260" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <circle cx="200" cy="130" r="123" stroke-dasharray="3 8" opacity=".4"/>
+      <circle cx="200" cy="130" r="99" fill="#103b36" stroke-opacity=".4"/>
+      <path d="M60 130h68m144 0h68M200 60V24M200 200v36"/>
+      {[60,110,160].map(y => <g transform={`translate(128 ${y})`}>
+        <rect width="144" height="40" rx="9" fill="#092d31"/>
+        <circle cx="18" cy="20" r="3" fill="currentColor"/>
+        <path d="M34 20h36m32-5v10m9-10v10m9-10v10" stroke-width="3"/>
+      </g>)}
+      {[[60,130],[340,130],[200,24],[200,236]].map(([cx,cy]) => <circle {cx} {cy} r="6" fill="#092d31"/>)}
+    </svg>
+  </WorkHero>
+  {!hub && <nav class="wrap back"><a href="/infrastructure/">← All infrastructure services</a></nav>}
+  <section class="wrap section split">
+    <div>
+      <p class="eyebrow">{hub ? 'How we work' : 'In practice'}</p>
+      <h2>{hub ? 'What happens to email when a website moves?' : 'How it works'}</h2>
+      <p>{hub ? 'An agency is ready to launch a client’s new site. The old supplier manages the domain, the client uses Microsoft 365 and the enquiry form feeds a sales system. Who makes sure it all works on Monday morning?' : data.overview}</p>
+      {hub && <p>We work with your team and the suppliers involved, from checking access before launch to tracing the first enquiry through to the sales team.</p>}
+    </div>
+    <div class="panel">
+      <h3>{hub ? 'What we take care of' : 'What we do'}</h3>
+      <ol>
+        {(hub ? [
+          'Find out who controls the domain, where email goes and which systems the site talks to.',
+          'Test the new site, agree a launch window and prepare a way back if something goes wrong.',
+          'Check email and enquiries after launch, then hand over a record of what changed and who looks after it.'
+        ] : data.steps).map(step => <li>{step}</li>)}
+      </ol>
+    </div>
+  </section>
+  {data.faq.map(({question,answer}) => <section class="answer"><div class="wrap section split">
+    <h2>{question}</h2><p>{answer}</p>
+  </div></section>)}
+  <section class="directory" id="services"><div class="wrap section">
+    <p class="eyebrow">{hub ? 'Infrastructure services' : 'Explore further'}</p>
+    <h2>{hub ? 'Some of the ways we can help' : 'Related services'}</h2>
+    {hub && <p>These are common starting points. We also work with existing providers, bespoke applications and systems inherited from other teams.</p>}
+    {sections.map(group => {
+      const links = related.filter(item => item.data.group === group);
+      return links.length > 0 && <div class="group">
+        {hub && <h3>{group ?? 'Other services'}</h3>}
+        <div class="links">
+          {links.map(({data: service}) => <a href={`/infrastructure/${service.slug}/`}>
+            <span><strong>{service.title}</strong>{service.description}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>)}
+        </div>
+      </div>;
+    })}
+  </div></section>
+  <aside class="wrap contact">
+    <div><h2>{hub ? 'Running something else?' : 'Talk us through your setup'}</h2>
+    <p>Tell us what you use, who depends on it and what you’d like to change.</p></div>
+    <a class="button" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+  </aside>
+</Base>
+<style>
+  .back{padding-top:1.5rem;font-weight:700}
+  .split,.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,6vw,6rem);align-items:center}
+  .split p,.directory p:not(.eyebrow),li,.contact p{font-size:1.075rem;line-height:1.65;max-width:62ch}
+  p:last-child,ol{margin-bottom:0}
+  .eyebrow,li::marker{color:#08755c}
+  .panel{padding:clamp(1.25rem,3vw,2.5rem)}
+  ol{padding-left:1.7rem;list-style:decimal-leading-zero}
+  li{padding-left:.6rem}
+  li::marker{font-weight:800}
+  li+li{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+  .answer,.contact{background:linear-gradient(115deg,#071d1c,#145441);color:white}
+  .answer p,.contact p{color:#e2f4ec}
+  .answer h2,.contact h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:0}
+  .directory{background:white}
+  .group{margin-top:2.25rem}
+  .links{gap:1rem;align-items:stretch}
+  .links a{display:flex;gap:1rem;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,2vw,1.6rem);color:var(--muted);background:var(--paper);text-decoration:none}
+  strong{display:block;font-size:1.2rem;line-height:1.2;color:var(--ink);letter-spacing:-.025em;margin-bottom:.45rem}
+  .arrow{display:grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:#e1f1ff;color:var(--deep);font-size:1.35rem;font-weight:800}
+  .links a:is(:hover,:focus-visible,:active){border-color:var(--blue);background:#eaf5ff}
+  .links a:is(:hover,:focus-visible,:active) .arrow{background:var(--deep);color:white}
+  .contact{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;padding:clamp(1.4rem,4vw,3rem);margin-block:2rem;border-radius:var(--radius)}
+  .contact p{margin-top:.6rem}
+  @media(max-width:760px){.split,.links{grid-template-columns:1fr}.split{gap:1.35rem}}
+</style>

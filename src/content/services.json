@@ -223,8 +223,8 @@
     "category": "infrastructure",
     "slug": "infrastructure",
     "title": "Infrastructure",
-    "description": "Secure, reliable and managed hosting, servers and core systems.",
-    "overview": "Choose infrastructure that supports the applications and people relying on it.",
+    "description": "Hosting, email, server management and recovery for the systems your business relies on.",
+    "overview": "Who looks after the systems behind your business?",
     "icon": "server",
     "tone": "green",
     "order": 3
@@ -234,12 +234,24 @@
     "kind": "service",
     "category": "infrastructure",
     "slug": "managed-hosting",
-    "title": "Managed hosting",
-    "description": "Discuss managed hosting for your websites and applications.",
-    "overview": "Reduce the burden of running infrastructure and choose an environment suited to the workload.",
+    "title": "Managed web hosting",
+    "description": "Run a single business website or a portfolio of client sites with help from the people managing the servers.",
+    "overview": "Web hosting gives your site somewhere to run. With managed hosting, we also look after the environment around it. For an agency, that can mean giving developers a place to test a redesign while the current site continues to take enquiries.",
     "icon": "server",
     "tone": "green",
-    "order": 0
+    "order": 3,
+    "faq": [
+      {
+        "question": "Who looks after WordPress and its plugins?",
+        "answer": "We agree that separately from server maintenance. Your team can keep control of site updates, or we can include testing and applying them in an ongoing support arrangement."
+      }
+    ],
+    "group": "Websites and email",
+    "steps": [
+      "Review traffic, storage, software versions and any seasonal peaks.",
+      "Set up the live site, certificates, backups and a staging site where needed.",
+      "Test the visitor journey and agree how releases, updates and alerts will be handled."
+    ]
   },
   {
     "id": "infrastructure--managed-invoiceninja-hosting",
@@ -247,11 +259,23 @@
     "category": "infrastructure",
     "slug": "managed-invoiceninja-hosting",
     "title": "Managed Invoice Ninja hosting",
-    "description": "Explore a managed deployment of Invoice Ninja for invoicing and billing.",
-    "overview": "Discuss hosting, setup and ongoing management requirements for your invoicing system.",
+    "description": "Keep quotes, invoices and payment records together in a system your team controls.",
+    "overview": "Invoice Ninja is an invoicing application for managing clients, quotes, invoices and payments. A design studio can send a quote, turn it into an invoice when the work is approved and see which invoices still need chasing.",
     "icon": "server",
     "tone": "green",
-    "order": 1
+    "order": 6,
+    "faq": [
+      {
+        "question": "Can we bring our existing client records?",
+        "answer": "We’ll review a sample export and check which fields match. A trial import lets you check client names, addresses and balances before deciding how much history to move."
+      }
+    ],
+    "group": "Applications we manage",
+    "steps": [
+      "Review your current invoice numbering, templates, recurring work and payment process.",
+      "Configure the installation, outgoing email and scheduled tasks such as reminders.",
+      "Run a test invoice through the client portal and check delivery, payment recording and backups."
+    ]
   },
   {
     "id": "infrastructure--managed-directus-hosting",
@@ -259,11 +283,23 @@
     "category": "infrastructure",
     "slug": "managed-directus-hosting",
     "title": "Managed Directus hosting",
-    "description": "Explore a managed Directus deployment for content and data-driven applications.",
-    "overview": "Plan a suitable environment for your data, API and content management needs.",
+    "description": "Give editors one place to manage content for a website, an app or both.",
+    "overview": "Directus puts an editing interface and an API over a database. The API lets other software read the content. A venue team could update an event once and use the same details on its website, in an app and on screens in reception.",
     "icon": "server",
     "tone": "green",
-    "order": 2
+    "order": 7,
+    "faq": [
+      {
+        "question": "Will changes appear on the website straight away?",
+        "answer": "That depends on how the website gets its data. It can request the latest details each time someone visits, or a publishing action can trigger a new build of a static site."
+      }
+    ],
+    "group": "Applications we manage",
+    "steps": [
+      "Identify the content editors need to manage and who can publish it.",
+      "Configure Directus, its database, file storage and access permissions.",
+      "Test an edit through to publication and check that drafts stay private."
+    ]
   },
   {
     "id": "infrastructure--managed-n8n-hosting",
@@ -271,11 +307,23 @@
     "category": "infrastructure",
     "slug": "managed-n8n-hosting",
     "title": "Managed n8n hosting",
-    "description": "Explore a managed n8n deployment for workflow automation.",
-    "overview": "Discuss an environment for your integrations and automated workflows.",
+    "description": "Connect the tools you use every day and give your automated workflows a reliable place to run.",
+    "overview": "n8n is a visual tool for connecting apps. You build a workflow by choosing what starts it and what happens next. For example, a website enquiry can trigger a customer lookup, add a note to an existing record and notify the right account manager.",
     "icon": "server",
     "tone": "green",
-    "order": 3
+    "order": 5,
+    "faq": [
+      {
+        "question": "Do we need our own n8n server?",
+        "answer": "If you only need a couple of simple workflows, n8n Cloud may be a good fit. Running your own instance makes sense when it needs to reach a private database or you want to control when updates happen. We manage your own installation for internal use."
+      }
+    ],
+    "group": "Applications we manage",
+    "steps": [
+      "Map one real workflow, including what should happen if an app is unavailable.",
+      "Set up n8n in your environment and agree access, backups and how long to keep workflow history.",
+      "Test a failed run and a retry so your team can spot problems and avoid duplicate records."
+    ]
   },
   {
     "id": "infrastructure--managed-openpost-hosting",
@@ -283,11 +331,23 @@
     "category": "infrastructure",
     "slug": "managed-openpost-hosting",
     "title": "Managed OpenPost hosting",
-    "description": "Explore a managed OpenPost deployment for social publishing workflows.",
-    "overview": "Discuss your team's publishing needs and the infrastructure behind them.",
+    "description": "Organise scheduled social posts across client accounts from a shared publishing calendar.",
+    "overview": "OpenPost is a social publishing tool. A team can prepare posts ahead of time, choose the accounts they belong to and schedule when they go out. For an agency, separate workspaces help keep one client’s calendar apart from another’s.",
     "icon": "server",
     "tone": "green",
-    "order": 4
+    "order": 8,
+    "faq": [
+      {
+        "question": "Can we use every social network?",
+        "answer": "Connections depend on the network, account type and permissions available. We check the channels and post formats you need before recommending a setup."
+      }
+    ],
+    "group": "Applications we manage",
+    "steps": [
+      "Review your client accounts, publishing calendar and who should have access.",
+      "Set up the application and help account owners authorise the agreed channels.",
+      "Schedule an approved test post and check how the team will spot a failed delivery or expired connection."
+    ]
   },
   {
     "id": "infrastructure--server-management",
@@ -295,10 +355,94 @@
     "category": "infrastructure",
     "slug": "server-management",
     "title": "Server management",
-    "description": "Discuss practical server administration and ongoing infrastructure support.",
-    "overview": "Identify the operational work needed to keep your server environment maintainable.",
+    "description": "Give someone responsibility for updates, monitoring and the health of your servers.",
+    "overview": "When a server runs a dozen client sites, a routine software update can affect every one of them. We look after the operating system and the services running on it, working with your developers to plan changes around client deadlines.",
     "icon": "server",
     "tone": "green",
-    "order": 5
+    "order": 0,
+    "faq": [
+      {
+        "question": "Can you take over an existing server?",
+        "answer": "Yes. We start with a review of the server, its current support arrangements and any outstanding issues. You can keep your provider where the setup still fits."
+      }
+    ],
+    "group": "Servers, moves and recovery",
+    "steps": [
+      "Record which sites, databases and background tasks share the server.",
+      "Agree maintenance windows, alert recipients and who can authorise urgent work.",
+      "Test changes against key sites and check the services restart as expected."
+    ]
+  },
+  {
+    "id": "infrastructure--website-migrations",
+    "kind": "service",
+    "category": "infrastructure",
+    "slug": "website-migrations",
+    "icon": "server",
+    "tone": "green",
+    "title": "Website and server migrations",
+    "description": "Move sites and applications between providers while keeping orders, enquiries and email in view.",
+    "overview": "A migration moves your website, files and data to a new environment. The tricky part is what happens between the first copy and the switch. A shop can still take orders and a booking form can still accept enquiries.",
+    "order": 1,
+    "faq": [
+      {
+        "question": "Will we have to close the site?",
+        "answer": "A brochure site can often stay available throughout. A busy shop may need a short pause at checkout while we transfer the last orders. We agree the timing and a fallback plan before the move."
+      }
+    ],
+    "group": "Servers, moves and recovery",
+    "steps": [
+      "Map the current setup, including DNS, mail routes, scheduled tasks and external connections.",
+      "Run a test copy on the new server and check forms, logins and checkout.",
+      "Transfer the final changes, switch traffic and verify real transactions before retiring the old setup."
+    ]
+  },
+  {
+    "id": "infrastructure--backup-and-recovery",
+    "kind": "service",
+    "category": "infrastructure",
+    "slug": "backup-and-recovery",
+    "icon": "server",
+    "tone": "green",
+    "title": "Backup and recovery",
+    "description": "Decide what you can afford to lose and test how quickly you could get it back.",
+    "overview": "A backup gives you a copy. A recovery plan tells you which copy to use, how to restore it and who checks the result. A portfolio site might tolerate losing a day of edits. A shop taking orders every few minutes needs a different plan.",
+    "order": 2,
+    "faq": [
+      {
+        "question": "Can you check the backups we already have?",
+        "answer": "Yes. We can restore a sample into a separate environment, time the process and show you what works. That can reveal missing uploads or settings before a live incident."
+      }
+    ],
+    "group": "Servers, moves and recovery",
+    "steps": [
+      "Agree how much recent work you could recreate and how long each system can be offline.",
+      "Set a schedule for files, databases and configuration, with a copy held separately.",
+      "Rehearse a restore and document the steps, checks and people involved."
+    ]
+  },
+  {
+    "id": "infrastructure--email-hosting",
+    "kind": "service",
+    "category": "infrastructure",
+    "slug": "email-hosting",
+    "icon": "server",
+    "tone": "green",
+    "title": "Business email hosting",
+    "description": "Set up mailboxes on your own domain and move existing mail without losing track of shared addresses.",
+    "overview": "Email hosting is the service that receives and stores mail for addresses on your domain. Moving it affects everyone who uses a mailbox, from a director checking email on a phone to a sales team sharing enquiries.",
+    "order": 4,
+    "faq": [
+      {
+        "question": "Can we move the website and leave email where it is?",
+        "answer": "Yes. Website and mail records can point to different providers. We check which records control mail and test the messages your website sends after the move."
+      }
+    ],
+    "group": "Websites and email",
+    "steps": [
+      "List mailboxes, aliases, forwarding rules and devices with your team.",
+      "Plan the transfer of existing messages and configure the domain so authorised senders can be recognised.",
+      "Check incoming and outgoing mail, shared addresses and website notifications."
+    ]
   }
 ]
