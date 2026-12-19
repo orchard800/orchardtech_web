@@ -2,7 +2,7 @@
 title: "Before you move a client’s website, find out who controls the domain"
 description: "A website can be ready to launch while the domain, email and DNS are still somebody else’s problem. Here’s how to find that out before launch day."
 date: 2026-12-19
-draft: false
+draft: true
 ---
 
 The new site looks great! The client has signed it off. Then comes the sentence that can swallow an afternoon: “We just need to point the domain at it.”
