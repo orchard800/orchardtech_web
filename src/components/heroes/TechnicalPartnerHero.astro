@@ -51,5 +51,17 @@ import './hero-concepts.css';
 .partner-visual{width:min(100%,30rem);min-width:0;justify-self:end;pointer-events:none}
 .partner-visual svg{display:block;width:100%;height:auto}
 @media(max-width:800px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.45fr)}.partner .hero-inner{gap:1.25rem}.partner-visual svg{max-height:10rem}}
-@media(max-width:600px){.hero-inner{grid-template-columns:1fr}.partner-visual{display:none}}
+@media(max-width:600px){
+  .hero-inner{grid-template-columns:1fr}
+  .partner-visual{
+    position:absolute;
+    z-index:-1;
+    top:var(--home-header-height);
+    right:-28%;
+    width:100%;
+    opacity:.14;
+    mask-image:linear-gradient(to right,transparent,#000 55%);
+  }
+  .partner-visual svg{max-height:none}
+}
 </style>
