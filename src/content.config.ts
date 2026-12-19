@@ -25,6 +25,7 @@ const services=defineCollection({
     icon:z.enum(['code','layers','support','server']),
     tone:z.enum(['blue','green']),
     order:z.number().int().nonnegative(),
+    group:z.string().optional(),steps:z.array(z.string()).default([]),
     benefits:z.array(z.string()).default([]),
     faq:z.array(z.object({question:z.string(),answer:z.string()})).default([]),
   })
