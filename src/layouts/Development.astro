@@ -4,6 +4,7 @@ import Base from './Base.astro';
 import WorkHero from '../components/heroes/WorkHero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import RecentWork from '../components/RecentWork.astro';
+import Testimonials from '../components/Testimonials.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 
 type Service = CollectionEntry<'services'>;
@@ -59,6 +60,7 @@ const groups = [
       <p>Bring us into the conversation before you pitch. We’ll work through those questions with you, identify what the existing software can handle and agree what needs building for launch.</p>
     </div>
   </section>
+  <Testimonials category={entry.data.category} tone={entry.data.tone}/>
   <ClosingCTA/>
 </Base>
 <style>

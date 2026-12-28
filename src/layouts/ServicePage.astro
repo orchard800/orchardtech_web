@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import PageHero from '../components/heroes/PageHero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import Testimonials from '../components/Testimonials.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 type Entry=CollectionEntry<'services'>;
 interface Props { entry:Entry; category:Entry; related:Entry[] }
@@ -45,6 +46,7 @@ const isCategory=data.kind==='category';
     </div>}
     {data.faq.length>0&&<section class="faq"><h2>Frequently asked questions</h2>{data.faq.map(item=><details class="panel"><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
   </section>
+  <Testimonials category={data.category} tone={data.tone}/>
   <ClosingCTA/>
 </Base>
 <style>
